@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.52">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Elegir el gráfico adecuado – El arte del dato bien contado</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./cap5.html" rel="next">
+<link href="./cap3.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cap4.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Elegir el gráfico adecuado</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">El arte del dato bien contado</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Estadística: La ciencia de datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El dato en la práctica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Los principios de la visualización</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Elegir el gráfico adecuado</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">El color como lenguaje</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Diseñar para comunicar</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Storytelling con datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Las 10 claves para una buena visualización de datos</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contenido</h2>
+   
+  <ul>
+  <li><a href="#magnitudes" id="toc-magnitudes" class="nav-link active" data-scroll-target="#magnitudes"><span class="header-section-number">4.1</span> Magnitudes</a></li>
+  <li><a href="#ranking" id="toc-ranking" class="nav-link" data-scroll-target="#ranking"><span class="header-section-number">4.2</span> Ranking</a></li>
+  <li><a href="#partes-de-un-todo" id="toc-partes-de-un-todo" class="nav-link" data-scroll-target="#partes-de-un-todo"><span class="header-section-number">4.3</span> Partes de un todo</a></li>
+  <li><a href="#distribuciones" id="toc-distribuciones" class="nav-link" data-scroll-target="#distribuciones"><span class="header-section-number">4.4</span> Distribuciones</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Elegir el gráfico adecuado</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="magnitudes" class="level2" data-number="4.1">
+<h2 data-number="4.1" data-anchor-id="magnitudes"><span class="header-section-number">4.1</span> Magnitudes</h2>
+<p>Visualizar cantidades es una de las tareas más recurrentes en la exploración de datos. Generalmente, estas cantidades suelen representar variables numéricas en función de una categórica como el estatura de diferentes individuos por su color de pelo, o bien, la frecuencia de diferentes categorías como por ejemplo el número de jugadores de varios equipos de rugby. En cualquier caso, en este capítulo hablaremos sobre cómo representar magnitudes con diferentes tipos de gráficos, dejando de lado por el momento la visualización de proporciones que abordaremos en el próximo capítulo.</p>
+<section id="gráfico-de-barras" class="level4" data-number="4.1.0.1">
+<h4 data-number="4.1.0.1" data-anchor-id="gráfico-de-barras"><span class="header-section-number">4.1.0.1</span> Gráfico de barras</h4>
+<p><strong>Otros nombres: Bar Plot, Diagrama de barras</strong></p>
+<p>El gráfico de barras es uno de los esenciales de la visualización de datos. Este gráfico está compuesto por dos ejes: uno de ellos representa una variable categórica y el otro, una variable numérica. Cada barra tiene un tamaño proporcional al valor de la variable numérica.</p>
+<p>Como ejemplo, representaremos el consumo de energía mundial en 2022 según el tipo de fuente energética.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Fuente</th>
+<th>Consumo (TWh)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Petróleo</td>
+<td>52969</td>
+</tr>
+<tr class="even">
+<td>Carbón</td>
+<td>44854</td>
+</tr>
+<tr class="odd">
+<td>Gas</td>
+<td>39413</td>
+</tr>
+<tr class="even">
+<td>Hidroeléctrica</td>
+<td>11299</td>
+</tr>
+<tr class="odd">
+<td>Biomasa tradicional</td>
+<td>11111</td>
+</tr>
+<tr class="even">
+<td>Nuclear</td>
+<td>6702</td>
+</tr>
+<tr class="odd">
+<td>Eólica</td>
+<td>5487</td>
+</tr>
+<tr class="even">
+<td>Solar</td>
+<td>3448</td>
+</tr>
+<tr class="odd">
+<td>Otras energías renovables</td>
+<td>2413</td>
+</tr>
+<tr class="even">
+<td>Biocarburantes</td>
+<td>1199</td>
+</tr>
+</tbody>
+</table>
+<p>Se trata de un conjunto de datos formado por dos variables: una numérica y una categórica. Es uno de los casos más habituales y simples que nos podemos encontrar.</p>
+<p>Las fuentes aquí recogidas forman un total, lo cual nos servirá como reflexión más adelante. De momento, lo importante es saber cómo visualizar este conjunto.</p>
+<p><img src="img/energia-columnas.png" class="img-fluid"></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El gráfico de barras muchas veces es confundido con el <strong>histograma</strong>, una visaulización que también está compuesta por barras. Sin embargo, las barras del histograma siempre representan la frecuencia de una variable continua agrupada en intervalos. Matemáticamente, se trata de una estimación de la distribución de una variable continua, distando así del propósito del gráfico de barras o columnas.</p>
+<p>El diagrama de barras siempre se representa con barras separadas y el histograma con barras adyacentes sin espacio entre ellas.</p>
+</div>
+</div>
+<p>Este gráfico también se puede representar en horizontal, de forma que el eje <em>x</em> representaría la variable continua y el <em>y</em> la variable categórica. A este gráfico se le denomina <strong>gráfico de barras horizontal</strong>.</p>
+<p><img src="img/energia-barras-horizontales.png" class="img-fluid"></p>
+<p>Por ello muchas veces cuando situamos el gráfico de barras como en la primera figura, se le denomina <strong>gráfico de columnas</strong>.</p>
+<section id="consejos-prácticos" class="level6" data-number="4.1.0.1.0.1">
+<h6 data-number="4.1.0.1.0.1" data-anchor-id="consejos-prácticos"><span class="header-section-number">4.1.0.1.0.1</span> Consejos prácticos</h6>
+<ul>
+<li><strong>Posición</strong>. Debe diferenciarse claramente que cada barra se refiere a una categoría distinta de la variable. Por ello, es recomendable que las barras se distancien suficientemente pero sin dejar demasiado espacio entre medias. Un exceso de separación, daría lugar a una falta de cohesión de grupo y no olvidemos que todas las categorías se refieren a una misma variable.</li>
+</ul>
+<p><img src="img/barras-posicion.png" class="img-fluid"></p>
+<ul>
+<li><strong>Orden</strong>. Por otro lado se aconseja que las barras tengan un orden razonable. El criterio para la ordenación de las barras depende del totalmente contexto. Es decir podría, tener sentido una ordenación alfabética, que por defecto aparece en la mayoría de los software, pero también es muy común ordenar por la variable categórica, generalmente de mayor a menor. Esto facilitará la comprensión del mensaje y también hará que nuestro gráfico se vea más ordenado y organizado.</li>
+</ul>
+<p><img src="img/barras-orden.png" class="img-fluid"></p>
+<ul>
+<li><strong>Colores</strong>. En general se debería mantener del mismo color cada una de las barras puesto que se trata de una misma variable, aunque cada categoría sea distinta. Sólo en casos excepcionales tendría sentido el modificar estos colores. Por ejemplo, si quisiéramos enfatizar alguna de ellas en concreto tratando de derivar la atención del público a un lugar en concreto del gráfico.</li>
+</ul>
+<p><img src="img/barras-colores.png" class="img-fluid"></p>
+<p>En cualquier caso, para poder tomar decisiones acerca del aspecto final de la visualización, deberíamos preguntarnos cuál es el mensaje que se pretende transmitir y en qué contexto se va a exponer.</p>
+</section>
+</section>
+<section id="gráfico-de-áreas-proporcionales" class="level4" data-number="4.1.0.2">
+<h4 data-number="4.1.0.2" data-anchor-id="gráfico-de-áreas-proporcionales"><span class="header-section-number">4.1.0.2</span> Gráfico de áreas proporcionales</h4>
+<p><em>Otros nombres: Gráfico de burbujas, gráfico de círculos, bubble plot</em></p>
+<p>El gráfico de burbujas es una alternativa común al gráfico de barras para representar magnitudes. Este gráfico se encuentra a medio camino entre un gráfico de magnitud y uno de proporciones, ya que solo es útil en caso de que la diferencia entre las magnitudes sea notoria.</p>
+<p>Se trata de una visualización formada por círculos, sin ejes, donde el área de cada uno de ellos es proporcional a la variable numérica a representar.</p>
+<p><em>¿Cuándo es útil?</em> Realmente, solo será útil en las siguientes ocasiones:</p>
+<ul>
+<li>El valor exacto de cada una de las categorías no nos importe (recordemos que es un gráfico sin ejes)</li>
+<li>Las variaciones entre los valores sean notables</li>
+<li>La comparativa exacta entre las distintas categorías no sea relevante para nosotros</li>
+</ul>
+<p><img src="img/energia-circles.png" class="img-fluid"></p>
+<section id="consejos-prácticos-1" class="level6" data-number="4.1.0.2.0.1">
+<h6 data-number="4.1.0.2.0.1" data-anchor-id="consejos-prácticos-1"><span class="header-section-number">4.1.0.2.0.1</span> Consejos prácticos</h6>
+<ul>
+<li><strong>Colores</strong>. Dado que es un gráfico más visual que formal, tenemos una mayor libertada. la hora de escoger los colores. Lo más recomendado, sería utilizar los colores para enfatizar el valor de cada categoría, sin embargo, podemos optar por elegir un color diferente en cada círculo o burbuja y diferenciar así cada una de las categorías sobre el plano.</li>
+</ul>
+<p><img src="img/energia-colores.png" class="img-fluid"> Otra opción, sería enfatizar solamente alguna de las burbujas en caso de tener interés en remarcar algunas de las energías en particular.</p>
+<ul>
+<li><p><strong>Transformaciones</strong>. Aunque no es recomendado, ya que puede distorsionar el valor real de la variable, podríamos plantear una transformación sobre la variable numérica para enfatizar la diferencia entre categorías. Tengamos en cuenta, que si ya optamos por este tipo de gráfico, el valor exacto de las magnitudes será secundario, recordemos que el objetivo principal de esta representación gráfica es ilustrar las diferencias entre categorías. Entre las posibles transformaciones que podríamos aplicar, contamos con la transformación exponencial o la cuadrática, aunque podríamos utilizar cualquier otra.</p></li>
+<li><p><strong>Etiquetas</strong>. Utiliza las etiquetas de forma informativa, lo justo y necesario. Lo importante de este gráfico es remarcar la diferencia existente entre las distintas categorías, mostrando los valores de alguna de ellas será más que suficiente. Por ejemplo, de la más grande y la más pequeña, para tener una referencia, o, como en el ejemplo, el de las 3 más grandes.</p></li>
+</ul>
+</section>
+</section>
+<section id="gráfico-de-barras-circular---circular-barplot" class="level4" data-number="4.1.0.3">
+<h4 data-number="4.1.0.3" data-anchor-id="gráfico-de-barras-circular---circular-barplot"><span class="header-section-number">4.1.0.3</span> Gráfico de barras circular - Circular barplot</h4>
+<p>Existe otra variación menos común pero también útil y diferente a la hora de representar magnitudes es el <strong>circular barplot</strong>. Su principal característica es la disposición de los ejes en coordenadas polares, donde la variable categórica se sitúa en el eje radial y la variable numérica en el longitudinal. Se utiliza principalmente para datos cíclicos o datos circulares.</p>
+<p>El principal inconveniente, es que la comparativa de las categorías se hace de forma angular y no longitudinal, lo cual dificulta la lectura de las magnitudes en sí. Un ejemplo lo veíamos en capítulos anteriores, en la ilustración sobre el número NBER working papers, donde se podía ver la evolución de artículos mensualmente y comparar fácilmente año a año.</p>
+<p>Veamos otro ejemplo donde el <strong>circular plot</strong> es muy común.</p>
+<p>En este gráfico, en uno de los ejes se representa la variable de tipo temporal, el correspondiente con la coordenada radial, y en el otro, la temperatura media diaria de las principales ciudades europeas, es decir, la variable numérica. Se trataría de claro ejemplo donde la secuencia cíclica se puede interpretar más fácilmente en el sistema de coordenadas polares en vez de coordenadas cartesianas.</p>
+<p>En este caso las barras tienen límites referidos a las temperaturas máximas y mínimas, pero también podemos encontrar este tipo de gráficos representando una sola magnitud partiendo de la base del eje radial.</p>
+<div class=".callout-note">
+<p>Otra versión similar es el <strong>gráfico de barras radial</strong>, donde las magnitudes se disponen sobre el eje radial y las categorías en el longitudinal. Las magnitudes en este caso quedan distorsionadas por la naturaleza de los ejes y resulta más complicada su interpretación. Sin embargo, desde un punto de vista visual se trata de un gráfico muy atractivo.</p>
+</div>
+<p>Uno de los ejemplos más reconocibles y donde mejor funciona este gráfico es cómo medidor de actividad del Apple Watch.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/apple.png" class="img-fluid figure-img"></p>
+<figcaption>Cada una de las barras se denomina anillo y el objetivo es cerrar los anillos haciendo ejercicio. El anillo Movimiento rojo indica cuántas calorías has quemado. El anillo verde indica durante cuántos minutos has estado realizando una actividad moderada y el azul indica cuántas veces has estado de pie y te has movido durante al menos un minuto en horas diferentes.</figcaption>
+</figure>
+</div>
+</section>
+<section id="gráfico-de-barras-apilado" class="level4" data-number="4.1.0.4">
+<h4 data-number="4.1.0.4" data-anchor-id="gráfico-de-barras-apilado"><span class="header-section-number">4.1.0.4</span> Gráfico de barras apilado</h4>
+<p>Hasta ahora hemos trabajado con datos de estructuras simples, formados por una variable numérica y una categórica. Sin embargo, es común contar con más variables a representar. Es el caso de los datos extraídos de la encuesta realizada por McKinsey sobre el uso de las redes sociales en las distintas generaciones. En la encuesta de 2022, se pregunta a 42083 personas de 10 países europeos diferentes cuál es el tiempo que le dedican a las redes sociales a elegir entre cuatro rangos: No se usan, &lt; 10 minutos, entre 10 minutos y 1 hora, entre 1 y 2 horas, más de 2 horas. Estos datos a su vez se dividen según la generación a la que pertenece cada individuo encuestado: Generación Z, Millenials, Generación X y Baby Boomers.</p>
+<p><img src="img/social-media-col.png" class="img-fluid" alt="Gráfico de barras verticales que muestra el tiempo el uso de redes sociales en distintas generaciones. El eje x indica cada una de las generaciones y el eje y la frecuencia de respuestas. En la encuesta sólo se permite una respuesta por persona. El color va asociado al tiempo de uso."> Si nos fijamos, cada grupo tiene un número diferente de encuestados, es decir, si sumásemos el área total de las barras de cada grupo, dicho total sería diferente. Esta característica se detecta más fácilmente si se apilan las barras en cada generación.</p>
+<p>El <strong>gráfico de barras apilado</strong> es una representación visual que utiliza barras horizontales o verticales para mostrar la contribución de varias categorías a un total, donde las barras están apiladas una encima de la otra. Cada barra representa el total de la categoría y se divide en segmentos que representan las subcategorías generalmente indicadas por colores, en este caso, el tiempo de uso. Este tipo de gráfico es eficaz para comparar la relación entre las categorías y observar cómo cada categoría contribuye al total general.</p>
+<p><img src="img/social-media-stacked-col.png" class="img-fluid"></p>
+<p>Al apilar los datos, podemos entender mejor las diferencias entre los totales de cada categoría, pero sigue siendo complicada la comparativa entre generaciones en cuanto a tiempos de uso de las redes sociales.</p>
+<p>Si es cierto que dentro de cada uno, es fácil discernir la frecuencia de los distintos tiempos de uso pero no la comparativa entre grupos. Por ejemplo podríamos decir que de la Generación X, un alto porcentaje pasa entre 10m y 1h en las redes sociales, al igual que los Baby Boomers. Sin embargo sería difícil confirmar en cuál de los dos grupos este porcentaje es mayor.</p>
+<p>Alargar el eje de las frecuencias e intercambiar los ejes, puede ayudar a la comparativa entre grupos.</p>
+<p><img src="img/social-media-stacked-bar.png" class="img-fluid"></p>
+<p>Además, si añadimos etiquetas con los valores absolutos y porcentuales dentro de cada grupo, podemos obtener una mayor precisión en las comparativas.</p>
+<p><img src="img/social-media-stacked-bar-labels.png" class="img-fluid"></p>
+<p>El uso moderado entre 10m y 1h de redes sociales es mayor en la Generación X (49%) en comparación con otras generaciones como los Baby Boomers (48%), Millenials (47%) o Generación Z (36%). Generaciones más jóvenes tienden a un uso más elevado de las redes, y los Baby Boomers, desciende a menos de 10 minutos de uso.</p>
+<p>Sin duda el añadir las etiquetas nos ha permitido ser más precisos, pero el gráfico se ha saturado al añadirlas. ¿Cuál sería la alternativa? En próximos capítulos veremos como trabajar con proporciones, en vez de magnitudes, y daremos respuesta a cómo mejorar este caso en concreto.</p>
+<section id="consideraciones" class="level6" data-number="4.1.0.4.0.1">
+<h6 data-number="4.1.0.4.0.1" data-anchor-id="consideraciones"><span class="header-section-number">4.1.0.4.0.1</span> Consideraciones</h6>
+<p>El gráfico de barras apilado suele ser muy fácil de realizar y de entender, pero la estructura del mismo debe ser cuidadosamente diseñada.</p>
+<ul>
+<li><p><strong>Etiquetas.</strong> No siempre son necesarias. Las etiquetas nos sirven para dar una mayor precisión de los datos pero deben añadirse solamente cuando sean imprescindibles, como el caso visto anteriormente. En el caso de barras apiladas suelen ser más recomendables ya que el punto de referencia de cada subcategoría se pierde al apilar.</p></li>
+<li><p><strong>Colores</strong>. La paleta de colores recomendada es la paleta cualitativa, para categorías no ordenadas, o bien, secuencial, como el caso tratado, donde la variable asociada al color tiene un orden intrínseco.</p></li>
+<li><p><strong>Número de categorías</strong>. Un número de categorías elevado no es recomendable. Como solución, se pueden agrupar categorías entre sí, o bien recurrir a las facetas.</p></li>
+</ul>
+<p><img src="img/social-media-facets.png" class="img-fluid">{width = 80%}</p>
+</section>
+</section>
+<section id="gráfico-de-radar" class="level4" data-number="4.1.0.5">
+<h4 data-number="4.1.0.5" data-anchor-id="gráfico-de-radar"><span class="header-section-number">4.1.0.5</span> Gráfico de radar</h4>
+<p><em>Otros nombres: Radar Chart, Polar Chart, Spider chart</em></p>
+<p>Pongámonos en el caso de que disponemos de varios perfiles de diferentes individuos formados por un número pequeño de categorías, por ejemplo las diferentes marcas de Decathlon de varios atletas. Este habitual caso se suele representar utilizando el famoso <strong>gráfico de radar</strong>.</p>
+<p>Similar al gráfico de barras circular visto anteriormente, en el gráfico de radar la variable categórica se sitúa sobre el eje radial distando uniformemente cada categoría entre sí. El valor de la variable numérica se dispone sobre el eje longitudinal representado esta vez por un punto, en vez de una barra, donde cada punto se va conectando con el resto para formar un perfil de cada individuo.</p>
+<p>Este gráfico, a diferencia del de barras, permite representar diferentes variables numéricas y no solo valores de sobre una variable categórica concreta. En caso de de trabajar con variables numéricas, necesitaremos un escalado del conjunto de datos.</p>
+<section id="recomendaciones" class="level6" data-number="4.1.0.5.0.1">
+<h6 data-number="4.1.0.5.0.1" data-anchor-id="recomendaciones"><span class="header-section-number">4.1.0.5.0.1</span> Recomendaciones</h6>
+<ul>
+<li><p>Si se comparan varios perfiles entre sí, más de dos o tres, es recomendable distribuir el gráfico sobre un grid, o de forma separada, para evitar ruido sobre el gráfico.</p></li>
+<li><p>Debemos tener en cuenta también el número de categorías o variables numéricas a representar. Si se trata de un número elevado puede resultar dificultar la lectura de los datos.</p></li>
+<li><p>Considera escalar los datos antes de representarlo. Pero ojo, si recurres al escalado, asegúrate de indicarlo a la hora de presentar el gráfico.</p></li>
+</ul>
+<p>A continuación, mostramos un gráfico de radar donde se comparan las marcas de atletas de Decathlon en cada una de las disciplinas. Es un gráfico donde se comparan muchos individuos entre sí, por eso se dispone de manera individual, y con 10 variables numéricas diferentes. Lo ideal, sería recurrir a este tipo de gráfico cuando se trata con no más de 5 o 6 categorías. Aún así, la visualización de datos no es un campo exacto y permite flexibilidad sobre este tipo de reglas.</p>
+<p><img src="img/decathlon-radar.png" class="img-fluid"></p>
+</section>
+</section>
+</section>
+<section id="ranking" class="level2" data-number="4.2">
+<h2 data-number="4.2" data-anchor-id="ranking"><span class="header-section-number">4.2</span> Ranking</h2>
+<p>En la era de la información, es muy común disponer de datos de forma ordenada como un ranking o clasificación. Para este tipo de datos, buscamos visualizaciones que tengan en cuenta la posición relativa de las categorías y proporcionen una representación clara y atractiva de los datos.</p>
+<p>Dentro de esta categoría se encuentran:</p>
+<ul>
+<li>Gráfico de barras o columnas ordenado</li>
+<li>Lollipop</li>
+<li>Bump Chart</li>
+<li>Slope Chart</li>
+</ul>
+<section id="gráfico-de-barras-ordenado" class="level4" data-number="4.2.0.1">
+<h4 data-number="4.2.0.1" data-anchor-id="gráfico-de-barras-ordenado"><span class="header-section-number">4.2.0.1</span> Gráfico de barras ordenado</h4>
+<p>Para iniciarnos en la visualización de datos de clasificación, tomamos de ejemplo la clasificación de youtubers según núemro de subscriptores de 2023 a nivel mundial.</p>
+<p><img src="img/youtube-barras.png" class="img-fluid"></p>
+<p>Como vemos, se trata de un gráfico sencillo donde se muestra la distribución de datos mediante barras rectangulares dispuestas en un orden específico, de mayor a menor número de subscriptores. El valor de la variable numérica que da lugar a la ordenación, se dispone en el eje y, mientras que cada una de las categorías o individuos, se dispone en el eje x.</p>
+<p>El criterio de ordenación permite la identificación rápida de las categorías o variables con los valores más altos o bajos, permitiendo una interpretación más clara de las relaciones y tendencias en los datos. Dependiendo de la naturaleza de los datos, el ranking se inicia desde el valor más alto hacia el más bajo, o bien viceversa, ambas opciones son posibles. La gran ventaja de esta visualización frente a otras alternativas es su facilidad de interpretación, no dejando lugar a dudas acerca de la clasificación que se pretende mostrar.</p>
+<section id="recomendaciones-y-variaciones" class="level6" data-number="4.2.0.1.0.1">
+<h6 data-number="4.2.0.1.0.1" data-anchor-id="recomendaciones-y-variaciones"><span class="header-section-number">4.2.0.1.0.1</span> Recomendaciones y variaciones</h6>
+<ul>
+<li><strong>Orientación</strong>. Sin perder la sencillez del gráfico de columnas ordenado, podemos alternar los ejes y disponer las barras de forma horizontal. En ese caso, la clasificación se dispone sobre el eje y y el ranking quedaría dispuesto de arriba a abajo, en vez de de izquierda a derecha.</li>
+</ul>
+<p><img src="img/barras-horizontal.png" class="img-fluid"></p>
+<ul>
+<li><strong>Color</strong>. El color, como en cualquier gráfico de barras, se aconseja que sea uniforme a lo largo del mismo. Como excepción, podría aplicarse variación en la intensidad del color en función de la variable cuantitativa, destacando así la ordenación de los datos, o bien, una paleta secuencial. De nuevo, siempre y cuando ayude a la interpretabilidad del gráfico y no añada <em>clutter</em> en el mismo.</li>
+</ul>
+<p><img src="img/ranking-spotify.png" class="img-fluid"></p>
+</section>
+</section>
+<section id="lollipop" class="level4" data-number="4.2.0.2">
+<h4 data-number="4.2.0.2" data-anchor-id="lollipop"><span class="header-section-number">4.2.0.2</span> Lollipop</h4>
+<p>Una variante directa del gráfico de barras es el <strong>Lollipop</strong>. Conocido por este nombre por su similitud a los famosos caramelos. Consiste en un gráfico de puntos combinado con segmentos que llegan hasta el eje bien x, si se trata del lollipop de orientación vertical, o eje y, si se trata de la versión horizontal.</p>
+<div class=".callout-note">
+<p>Una de las ventajas de estos gráficos frente a otros, es que permite comparar el extremo de las categorías claramente y destacar su valor exacto. Otra de las ventajas es que permite eliminar desorden dentro del gráfico y hacerlo más limpio y entendible.</p>
+</div>
+<p>Otro caso común, al igual que con cualquier magnitud no ordenada, es el <em>lollipop</em>. De hecho, como decíamos en la sección anterior, es un gráfico que si no se presenta ordenado pierde legibilidad.</p>
+<p><img src="img/youtube-lollipop.png" class="img-fluid"></p>
+<section id="consejos-práticos" class="level6" data-number="4.2.0.2.0.1">
+<h6 data-number="4.2.0.2.0.1" data-anchor-id="consejos-práticos"><span class="header-section-number">4.2.0.2.0.1</span> Consejos práticos</h6>
+<ul>
+<li><p><strong>Orden</strong>. A diferencia del gráfico de barras, que también permite la visualización de datos no ordenados, el gráfico Lollipop no cuenta con esta flexibilidad. Las categorías siempre deben estar ordenadas por valor. En otro caso, no es aconsejable utilizar este tipo de visualización puesto que será menos comprensible.</p></li>
+<li><p><strong>Múltiple series</strong> No utilizar Lollipop para representar múltiples series. La combinación de puntos y líneas puede sobrecargar la visualización y hacerla menos entendible.</p></li>
+<li><p><strong>Orientación</strong>. Al igual que en el caso del gráfico de barras, el gráfico Lollipop permite modificar la orientación del mismo, ordenando el ranking quedaría de arriba a abajo, en vez de de izquierda a derecha.</p></li>
+</ul>
+<p><img src="img/youtube-lollipop-horizontal.png" class="img-fluid"></p>
+<ul>
+<li><strong>Color</strong>. Es aconsejable utilizar un solo color para cada una de las barras, aunque como siempre, todo depende del contexto. Mostramos la excepción que confirma la regla, donde el objetivo principal del gráfico era mostrar el top de 30 películas de magia.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/ranking-magia.png" class="img-fluid figure-img"></p>
+<figcaption>Gráfico Lollipoop del top 30 de películas mágicas de todos los tiempos. El fondo negro ayuda a resaltar el color de cada una de las líneas compuestas por una paleta secuencial de violeta a verde destancado así mayor a menor puntutación en IMDb. El punto final de cada línea se ha difuminado para aportar ese punto de estilo relacionado con el contenido, así como la tipografía cursiva.</figcaption>
+</figure>
+</div>
+<div class=".callout-note">
+<p>Una de las variaciones más conocidas es el <em>Cleveland dot plot</em>, a menudo utilizado para comparar rangos, véase cuando tenemos dos valores cuantitativos asociados a cada categoría de una variable. Por ejemplo, la temperatura máxima y mínima en diferentes ciudades.</p>
+</div>
+</section>
+</section>
+<section id="bump-chart" class="level4" data-number="4.2.0.3">
+<h4 data-number="4.2.0.3" data-anchor-id="bump-chart"><span class="header-section-number">4.2.0.3</span> Bump Chart</h4>
+<p><em>Otros nombres: gráfico de líneas paralelas, gráfico de clasificación</em></p>
+<p>El bump chart es una representación visual de la evolución de la clasificación o posición de diferentes elementos a lo largo del tiempo o en diferentes condiciones. Este tipo de gráfico es especialmente útil para mostrar cambios en la posición relativa de diferentes categorías o elementos a lo largo de un eje, como el tiempo.</p>
+<p>Como ejemplo, mostramos los resultados de la clasificación de la temporada 2022-2023 de la F1.</p>
+<p><img src="img/bump-chart.png" class="img-fluid"></p>
+<p>Desde un punto de vista técnico, el bump chart se compone por un eje vertical que representa las categorías o elementos que se están comparando, donde cada categoría tiene su propia línea. En este caso, estos elementos son los diferentes pilotos que compiten en F1 durante la temporada 22-23.</p>
+<p>Por otro lado, el eje horizontal representa el tiempo o en este caso, las diferentes carreras que se han competido.</p>
+<p>Y finalmente, cada línea en el gráfico representa la evolución de la posición de una categoría específica. En la visualización anterior, el resultado de la clasificación al final de la carrera. Si nos fijamos, estas líneas son paralelas entre sí. Esto, facilita la comparación visual entre los diferentes pilotos.</p>
+<section id="recomendaciones-1" class="level6" data-number="4.2.0.3.0.1">
+<h6 data-number="4.2.0.3.0.1" data-anchor-id="recomendaciones-1"><span class="header-section-number">4.2.0.3.0.1</span> Recomendaciones</h6>
+<p>En caso de que el ranking esté formado por un número de elementos considerable, véase más de 5 o 6, es aconsejable <strong>destacar</strong> sólo algunos de ellos o bien <strong>agrupar</strong> por categorías si fuera posible. En este ejemplo hemos resaltado tres pilotos: Verstapen, Hamilton y Fernando Alonso, por ser de los pilotos favoritos de la temporada (esto, bajo criterio propio ;).</p>
+<p>Por otro lado, el bump chart suele ser un gráfico muy <em>ruidoso</em> o con mucho <em>clutter</em>. La clave para reducirlo es jugar con los diferentes elementos gráficos. Estos elementos pueden ser los colores, el grosor de líneas e incluso las etiquetas de los ejes.</p>
+<ul>
+<li><p><strong>Colores</strong>. Como veníamos diciendo, destacar solo aquellos elementos relevantes que apoyen el mensaje que queramos transmitir, dejando el resto de individuos de colores neutros como el gris. Otra opción es utilizar una paleta de colores secuencial, prestando máxima atención a la armonía entre colores para evitar la mayor desordenación posible. (Nunca mejor dicho…)</p></li>
+<li><p><strong>Grosor de líneas</strong>. Las líneas han de ser de grosor fino-medio. Unas líneas muy gruesas empeoraran la lectura del gráfico. Esto también irá balanceado al número de elementos del ranking, así como a la línea temporal que se esté representando.</p></li>
+<li><p><strong>Etiquetas de los ejes</strong>. Las etiquetas de los ejes, por lo general, serán equidistantes para facilitar la interpretación de los datos. Así mismo, se recomienda utilizar etiquetas cuanto más concisas mejor, siempre que no influya en la interpretabiblidad de la visualización. Por ejemplo, en el gráfico anterior no se han incluido los nombres completos de los pilotos, ya que se sobreentiende a partir del código de tres caracteres, de qué piloto de trata.</p></li>
+</ul>
+<p>Como siempre todas estas recomendaciones dependerán del origen del dato. Si se trata de una información mundialmente conocida, como son las carreras de F1, no hará falta ser extremadamente explícitos con las etiquetas, nomenclatura o explicaciones del mismo.</p>
+<p>En resumen, el bump chart es una herramienta visual efectiva para entender la evolución de un ranking a lo largo del tiempo, lo que lo hace útil en situaciones donde se quiere destacar cambios en la posición relativa de elementos o competidores.</p>
+</section>
+</section>
+<section id="slope-chart" class="level4" data-number="4.2.0.4">
+<h4 data-number="4.2.0.4" data-anchor-id="slope-chart"><span class="header-section-number">4.2.0.4</span> Slope Chart</h4>
+<p><em>Otros nombres: Gráfico de pendiente, gráfico de línea de inclinación</em></p>
+<p>El slope chart es un tipo de gráfico que se utiliza para visualizar las diferencias en valores entre dos puntos en el tiempo o entre dos condiciones diferentes. También puede aparecer en la compartiva de 3 o 4 puntos diferentes del tiempo. Sin embargo, cuando el núemro de puntos es mayor, se suele recurrir al Bump Chart visto anteriormente.</p>
+<p>En ejemplo siguiente, mostramos los resultados electorales de la Comunidad de Madrid en 2015 y 2019. Esta comparativa permite ver en un vistazo cuál ha sido la subida o bajada de cada uno de los partidos, en términos de escaños, entre una legislatura y otra.</p>
+<p><img src="img/slope.png" class="img-fluid"></p>
+<p>El slope chart está formado principalmente por líneas que conectan los valores de dos puntos en el tiempo o en condiciones diferentes para cada categoría o variable, en este caso los resultados electorales entre los años 2015 y 2019.</p>
+<p>La inclinación de dicha línea indica la magnitud y la dirección del cambio entre los dos puntos comparados. Los partidos cuya pendiente es ascendente indica un aumento en número de escaños, mientras que aquellos con una pendiente descendente indica una pérdida de escaños.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Es muy útil para comparar tendencias entre dos puntos temporales o bien dos condiciones diferentes. El antes y después de un tratamiento, por ejemplo, o el perfil A o B de varios individuos.</p>
+<p>Las ventajas de este gráfico frente a otros, es que permite focalizar la atención en el <strong>cambio</strong>, especialmente cuando este es significativo. Además, proporciona una comparación clara entre ambos momentos del tiempo.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="partes-de-un-todo" class="level2" data-number="4.3">
+<h2 data-number="4.3" data-anchor-id="partes-de-un-todo"><span class="header-section-number">4.3</span> Partes de un todo</h2>
+<p>Hasta ahora hemos visto como representar variables cuantitativas ordenada o no ordenada referidas a cantidades absolutas, no relativas. En este capítulo abordaremos aquellos casos donde los datos se refieren a un total, es decir, <strong>proporciones o porcentajes de un todo</strong>. En concreto, hablaremos en profundidad de los gráficos siguientes:</p>
+<ul>
+<li>Gráfico de tarta</li>
+<li>Gráfico de donut</li>
+<li>Waffle plot</li>
+<li>Pictograma</li>
+<li>Treemap</li>
+<li>Sunburst</li>
+<li>Gráfico de barras apilado</li>
+</ul>
+<section id="gráfico-de-sectores" class="level4" data-number="4.3.0.1">
+<h4 data-number="4.3.0.1" data-anchor-id="gráfico-de-sectores"><span class="header-section-number">4.3.0.1</span> Gráfico de sectores</h4>
+<p><em>Otros nombres: Pie Chart, Gráfico de tarta, Gráfico circular</em></p>
+<p>El gráfico de tarta es una visualización que utiliza un círculo dividido en segmentos para mostrar proporciones o porcentajes de un todo. Cada segmento, o sector, en el círculo representa una categoría o variable, y su tamaño relativo indica la proporción que esa categoría representa en el conjunto total. Es decir, que el conjunto de los sectores debe sumar el 100% total. En general, es una visualización que crea controversia debido a que la interpretación de los datos en forma angular es complicada para el ojo humano. Aún así, es muy utilizada y a menudo se recurre a ella cuando se pretende comparar proporciones entre sí por ser, a parte de conocida, muy atractiva.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/sectores-simple.png" class="img-fluid figure-img" style="width:50.0%"></p>
+<figcaption>Porcentaje de consumo de energía mundial en 2022 según el tipo de fuente energética. El círculo completo que representa el total del consumo mundial. Los sectores del círculo representan las diferentes tipos de energía. La longitud del arco de cada sector es proporcional a la magnitud de la categoría que representa. Los colores se han elegido de una paleta cualitativa para distinguir visualmente cada sector y hacer que la información sea más accesible. Las etiquetas, aunque son opcionales, son recomendables para proporcionar información adicional sobre la proporción que representa.</figcaption>
+</figure>
+</div>
+<section id="consideraciones-1" class="level6" data-number="4.3.0.1.0.1">
+<h6 data-number="4.3.0.1.0.1" data-anchor-id="consideraciones-1"><span class="header-section-number">4.3.0.1.0.1</span> Consideraciones</h6>
+<ul>
+<li><p><strong>No utilizar 3D</strong>. El consejo por excelencia más extendido en la historia de la visualización de datos es el de <strong>no utilizar 3D para cualquier gráfico</strong>, pero con especial hincapié en el gráfico de tarta.</p></li>
+<li><p><strong>Leyenda y etiquetas</strong>. No es necesario incluir leyenda en este tipo de gráficos. El valor de cada categoría así como el nombre de la misma, se suele añadir sobre cada sector directamente. Bien superpuesto o en la periferia del gráfico. Cualquier opción es válida siempre que se preserve la legibilidad del texto.</p></li>
+<li><p><strong>Ordenación</strong>. Ordena los valores de mayor a menor. Esto, a parte de dar un aspecto más ordenado al gráfico, ayudará también a la comprensión de la información.</p></li>
+<li><p><strong>Número de categorías</strong>. El máximo de categorías a representar aconsejable es 5 o 6. Cualquier otro número superior dificultaría la lectura e interpretación de los datos.</p></li>
+</ul>
+<p><img src="img/sectores-consejos.png" class="img-fluid"></p>
+<p>Otra alternativa si dudamos con el número de categorías, es optar por agrupar categorías mostrando una principal y una agrupación del resto. Esta alternativa será adecuada sólo en aquellos casos donde el mensaje vaya en línea con agrupar las categorías y destacar una de ellas, por supuesto.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/sectores-basico.png" class="img-fluid figure-img" style="width:50.0%"></p>
+<figcaption>En este caso, la categoría de petróleo se enfatiza para resaltar el alto porcentaje de consumo frente a el resto de energías. Es un mensaje claro y conciso que se asienta en la visualización de sectores. Al añadir más sectores, ganamos información pero perdemos foco de lo que realmente se pretende transmitir.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Variaciones
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La principal variación de este gráfico es el <strong>gráfico de Donut</strong>, que veremos a continuación. Se trata de un Pie Chart con un espacio en el centro, haciendo la forma de un donut.</p>
+<p>Una visualización muy similar es el <strong>Sunburst Chart</strong>, conocido así por su similitud a los rayos de sol. A diferencia del gráfico de sectores, esta opción permite jerarquías que parten desde las categorías padre en el centro fraccionándose en categorías más específicas hacia el exterior de forma anidada. Este gráfico pertenece al grupo de <strong>jerarquías</strong> o categorías anidadas.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="donut" class="level4" data-number="4.3.0.2">
+<h4 data-number="4.3.0.2" data-anchor-id="donut"><span class="header-section-number">4.3.0.2</span> Donut</h4>
+<p>Los gráficos de donut son gráficos con forma anillo o donut separado por sectores. Cada uno de esos sectores representa la proporción de una categoría de una variable, donde la suma total de cada una de ellas completa el 100% de la variable. Al igual que el gráfico de tarta, un gráfico de donut se utiliza para representar proporciones y porcentajes en un conjunto de datos, pero la adición del agujero central puede tener implicaciones visuales y estéticas.</p>
+<p>Cualquier conjunto de datos que contenga frecuencias de una variable categórica, permitiría un gráfico de este tipo. Un ejemplo común puede ser los resultados de encuestas sobre la intención de voto en unas elecciones generales o el porcentaje de vacunas entregadas por diferentes farmacéuticas.</p>
+<div>
+
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/donut-multi.png" class="img-fluid figure-img"></p>
+<figcaption>Gráfico de donut donde los sectores representan las diferentes categorías o tipos de energía. Se utilizan colores distintos para diferenciar visualmente cada sector y dispone de etiquetas en cada sector inidicando el tipo de energía y su valor porcentual.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/donut-simple.png" class="img-fluid figure-img"></p>
+<figcaption>Dada la complejidad de lectura de la información, se muestra una versión simplificada del gráfico anterior, donde se agrupan varias categorías y se ordenan, para una mayor interpretabilidad de los datos.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<section id="consideraciones-2" class="level6" data-number="4.3.0.2.0.1">
+<h6 data-number="4.3.0.2.0.1" data-anchor-id="consideraciones-2"><span class="header-section-number">4.3.0.2.0.1</span> Consideraciones</h6>
+<p>Las consideraciones a tener en cuenta son exactamente las mismas que en el gráfico de tarta, añadiendo además la decisión acerca del tamaño del agujero o anillo interior. Un anillo más amplio puede hacer que sea más fácil percibir las diferencias en el tamaño relativo de los sectores, ya que hay más espacio visual entre ellos. Sin embargo, un anillo más estrecho puede hacer que las diferencias entre los sectores sean menos evidentes y, en algunos casos, hará más difícil distinguir proporciones precisas.</p>
+<p>En cualquier caso, comparar áreas de sectores siempre va a resultar complicado, sea del tamaño que sea el anillo central. La ventaja de dejar mayor espacio, es que permitimos así añadir más información como etiquetas sobre el valor total o de cada uno de los sectores.</p>
+<p>En general, el gráfico de anillo es más atractivo que el gráfico de tarta, pero como siempre, se trata de una cuestión más subjetiva que técnica.</p>
+<p>Por último, otra consideración a tener en cuenta es la separación de alguno de los sectores del gráfico principal. Esto también puede aparecer en alguna ocasión en los gráficos de tarta. Realmente, no se recomienda ninguna de ellas. Si ya es complicado leer la información de forma angular, para más inri, hacerlo de forma separada al resto del gráfico lo hace prácticamente imposible.</p>
+</section>
+</section>
+<section id="waffle-plot" class="level4" data-number="4.3.0.3">
+<h4 data-number="4.3.0.3" data-anchor-id="waffle-plot"><span class="header-section-number">4.3.0.3</span> Waffle plot</h4>
+<p><em>Otros nombres: Gráfico de gofre, gráfico de cuadrícula, Gridplot, Square Pie</em></p>
+<p>Uno de los gráfico más recurrentes en la visualización de proporciones son los <strong>Waffle Plot</strong>, una representación visual que utiliza cuadrados o rectángulos pequeños para mostrar proporciones y porcentajes en un conjunto de datos. Este tipo de gráfico se asemeja a una cuadrícula donde cada cuadro representa una unidad proporcional del total. A diferencia de los gráficos circulares, el de Waffle es más fácil de entender puesto que muestra la información sobre ejes ortogonales.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/cocoa-waffle.png" class="img-fluid figure-img"></p>
+<figcaption>Comparación de porcentajes de cacao en tabletas de chocolate según el país de origen de la misma. Cada cuadrícula de rectángulos hace referencia a un país diferente. Los rectángulos tienen diferentes colores en función del porcentaje de cacao de las tabletas de chocolate. La cantidad de cuadros coloreados en cada categoría de porcentaje de cacao (&lt; 50%, 50%-75%, 75-90%, &gt; 90%) es proporcional a la magnitud de esa categoría en relación con el total.</figcaption>
+</figure>
+</div>
+<section id="consideraciones-3" class="level6" data-number="4.3.0.3.0.1">
+<h6 data-number="4.3.0.3.0.1" data-anchor-id="consideraciones-3"><span class="header-section-number">4.3.0.3.0.1</span> Consideraciones</h6>
+<ul>
+<li><p><strong>Color</strong>. Se aconseja utilizar paletas cualitativas para diferenciar las categorías entre sí. Como excepción, cuando las categorías a representar siguen un orden, como el ejemplo mostrado anteriormente, se pueden utilizar paletas secuenciales donde se varíe la intensidad de un color o se module la tonalidad gradualmente.</p></li>
+<li><p><strong>Distancia entre figuras</strong>. Cada uno de los cuadrados o rectángulos que componen en gráfico debe estar a una distancia relativa al total, es decir, se debe guardar un equilibrio entre la separación de los elementos y el área que ocupan. Cuadrados muy juntos impedirán discernir porcentajes entre sí y cuadrados muy separados dificultará entender la pertenencia al grupo.</p></li>
+<li><p><strong>Precisión</strong> Visualmente el waffle plot es un gráfico muy atractivo, pero debe usarse con cautela. Aunque es efectivo para mostrar tendencias generales, el gráfico de waffle puede no ser tan preciso como otros tipos de visualización para comparaciones detalladas.</p></li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Variaciones
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Por otra parte, aunque en general se suelen utilizar cuadrados como figura principal, también nos podemos encontrar otros símbolos o figuras más complejas. En ese caso, hablamos del <strong>pictograma</strong> que trataremos en la próxima sección.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="pictograma" class="level4" data-number="4.3.0.4">
+<h4 data-number="4.3.0.4" data-anchor-id="pictograma"><span class="header-section-number">4.3.0.4</span> Pictograma</h4>
+<p>El pictograma, también conocido como <strong>isotipo</strong>, es una clase de gráfico que utiliza figuras para representar los datos. Es una evolución directa del waffle plot, en el que se intercambian las formas básicas rectangulares por símbolos o figuras. Es común que estas figuras estén estrechamente relacionadas con el tipo de datos que se visualiza.</p>
+<p>Generalmente, cada figura se corresponde con frecuencias absolutas o porcentuales de una categoría. Por lo tanto, es un gráfico que no solo se utiliza para representar partes de un todo, sino cualquier tipo de magnitud absoluta.</p>
+<p>Otra alternativa es representar directamente la frecuencia en valores absolutos cuando el número total de elementos no es demasiado grande. Si fuera el caso, el pictograma no es una buena opción ya que si el gráfico consta de demasiadas figuras, resultaría complicado entenderlo.</p>
+<section id="consideraciones-4" class="level6" data-number="4.3.0.4.0.1">
+<h6 data-number="4.3.0.4.0.1" data-anchor-id="consideraciones-4"><span class="header-section-number">4.3.0.4.0.1</span> Consideraciones</h6>
+<ul>
+<li><strong>Colores</strong>. Utiliza colores que agilicen la comprensión del gráfico. Al tratarse de símbolos que difieren de formas regulares, resultará más complicado de lo habitual el distinguir las figuras entre sí, por tanto es aconsejable que el color ayude a discernir en la medida de lo posible las figuras del fondo y cada categoría. Por ello, son aconsejables las paletas cualitativas.</li>
+</ul>
+<p>En este ejemplo, se pretendía elegir una paleta de colores relacionada con los vinos. El problema es que el color del vino tinto, uno de los más comercializados, es oscuro y el fondo elegido también lo es. ¿Cómo podríamos mejorar este gráfico?</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/pictograma-vinos-fill.png" class="img-fluid figure-img"></p>
+<figcaption>Pictograma de la distribución de ventas de distintos tipos de vinos de Denominación de Origen Española. Cada botella de vino representa un 1%. Sin embargo esta representación se podía haber variado por ejemplo mostrando solo 50 botellas, cada una de ellas tendría un peso mayor, exactamente de un 2%.</figcaption>
+</figure>
+</div>
+<p>Cambiar el fondo y el relleno de las botellas, mejoraría el contraste entre los elementos y la legibilidad de la información. Por tanto, en muchas ocasiones no solo es importante centrarse en la paleta de colores, sino también en el resto de elementos que componen la estética del gráfico, somo en este caso, el fondo del mismo y el color de la tipografía.</p>
+<ul>
+<li><strong>Tamaño y espacio</strong>. Revisa el tamaño de las figuras. No pretendemos que sean demasiado grandes ni demasiado pequeños. Esto puede hacer que la visualización se haga complicada de entender. En el equilibrio, como siempre, está la clave.</li>
+</ul>
+<div>
+
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="img/pictograma-vinos-junto.png" class="img-fluid"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="img/pictograma-vinos-separado.png" class="img-fluid"></p>
+</div>
+</div>
+</div>
+<p>De las dos propuestas, la primera sería mejor opción que la segunda. Sin embargo, ninguna de las dos sería aconsejable, ya que amontonar los elementos solo va a potenciar el famoso <em>clutter</em> que se debe reducir en cualquier visualización de datos y separar demasiado los elementos, hace que la información pierda cohesión.</p>
+<ul>
+<li><strong>Complejidad de las figuras</strong>. Que las figuras recuerden al contexto de los datos es una buena práctica pero tengamos en cuenta que cuanta más complejidad se añada a las figuras, más difícil será entender la visualización en su conjunto. Menos es más.</li>
+</ul>
+</section>
+</section>
+<section id="treemap" class="level4" data-number="4.3.0.5">
+<h4 data-number="4.3.0.5" data-anchor-id="treemap"><span class="header-section-number">4.3.0.5</span> Treemap</h4>
+<p>Siguiendo con la categoría de proporciones de un todo, llegamos al archiconocido <strong>Treemap</strong>. Esta visualización se caracteriza por la composición de distintos rectángulos donde cada uno tiene un tamaño proporcional a la frecuencia o porcentaje de la categoría que representa.</p>
+<p><img src="img/treemap.png" class="img-fluid"></p>
+<p>A su vez, cada rectángulo se puede volver a dividir en parcelas referentes a las subcategorías de cada categoría. En este caso, estaríamos ante un <strong>Treemap anidado</strong> compuesto por rectángulos jerárquicos. Esta versión se utiliza cuando los datos están formados por varias categorías organizadas jerárquicamente y de hecho es más común que su versión simple.</p>
+<p>La ventaja de estos gráficos frente a otras alternativas como el gráfico de sectores, es que nos permiten comparar las proporciones de forma ortogonal en vez de circular o angular.</p>
+<section id="consideraciones-5" class="level6" data-number="4.3.0.5.0.1">
+<h6 data-number="4.3.0.5.0.1" data-anchor-id="consideraciones-5"><span class="header-section-number">4.3.0.5.0.1</span> Consideraciones</h6>
+<p>Estas son algunas de las consideraciones más habituales a la hora de diseñar un treemap:</p>
+<ul>
+<li><p><strong>Número de Categorías.</strong> Es aconsejable limitar el número de categorías y subcategorías para mantener la legibilidad. Demasiados elementos pueden hacer que el treemap sea abrumador. Para evitarlo, se puede recurrir a técnicas de agrupación de los datos o reorganización de la información.</p></li>
+<li><p><strong>Colores.</strong> La paleta de colores recomendada es la cualitativa. Además, como para cualquier gráfico de partes de un todo, es muy importante elegir colores que se diferencien bien entre sí.</p></li>
+<li><p><strong>Interactividad</strong>. Si es posible, implementar funciones interactivas que permitan a los usuarios explorar y obtener más detalles al hacer clic o pasar el mouse sobre los rectángulos.</p></li>
+<li><p><strong>Etiquetas y leyenda</strong>. Se recomienda el uso de etiquetas sobre cada uno de los rectángulos siempre que sea posible. Esta etiquetas indicarían la categoría y/o el valor representado. La leyenda se puede incluir siempre y cuando no haya espacio suficientemente sobre el gráfico para más texto. En cualquier otro caso, es preferible el uso de etiquetas.</p></li>
+<li><p><strong>Distribución del espacio</strong>. De nuevo, como en el pictograma o el gráfico de waffle, es importante asegurarse de que el treemap se ajuste de manera efectiva al espacio disponible en la pantalla o en el medio impreso.</p></li>
+</ul>
+</section>
+</section>
+<section id="sunburst" class="level4" data-number="4.3.0.6">
+<h4 data-number="4.3.0.6" data-anchor-id="sunburst"><span class="header-section-number">4.3.0.6</span> Sunburst</h4>
+<p>Continuando con los gráficos de proporciones, nos encontramos con el <strong>Sunburst</strong>, una visualización utilizada para estructuras jerárquicas. En esta visualización, cada nivel se representa por un anillo segmentado. Su composición es muy similar a el gráfico de tarta visto en la primera sección de este capítulo, pero el Sunburst, nos permite añadir uno o más niveles de segregación dentro del principal.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/sunburst.png" class="img-fluid figure-img"></p>
+<figcaption>Sunburst formado por 3 categorías, A, B, y C, y varios subniveles, 3 dentro de la categoría A, y 2 dentro de la B y C.</figcaption>
+</figure>
+</div>
+<p>En cuanto a sus desventajas, al igual que sus compañeros el gráfico de donut o el gráfico de tarta, el Sunburst es difícil de interpretar de forma precisa ya que la comparativa entre categorías se hace a través de ángulos en vez de de forma lineal.</p>
+<p>Además, cuanto más alto es el nivel (más externo es el anillo) más área ocupa cada categoría. Esto hace que las capas interiores tiendan a ser menores que las exteriores, incluso a valores iguales.</p>
+<p>Además de lo anterior, el Sunburst trata de representar mucha información al mismo tiempo lo cual supone una desventaja en cuanto a legibilidad e interpretabilidad de los datos.</p>
+<section id="consideraciones-6" class="level6" data-number="4.3.0.6.0.1">
+<h6 data-number="4.3.0.6.0.1" data-anchor-id="consideraciones-6"><span class="header-section-number">4.3.0.6.0.1</span> Consideraciones</h6>
+<ul>
+<li><p><strong>Colores</strong>. Se pueden utilizar los mismos colores para todas las subcategorías pertenecientes a la misma categoría, siempre que se mantengan las etiquetas visibles. Como cabe esperar, la paleta recomendada es la cualitativa aunque en excepciones se podría considerar una pelta secuencial o enfatizante.</p></li>
+<li><p><strong>Etiquetas y Leyenda</strong>. Incluir etiquetas para cada segmento y leyendas si es posible para proporcionar información sobre las categorías representadas. Estas pueden contribuir a aumentar el clutter del gráfico, por el debe utilizarse una fuente de texto adecuada, así como acortar las etiquetas siempre que sea posible.</p></li>
+<li><p><strong>Interactividad</strong>. Implementar funciones interactivas para permitir a los usuarios explorar y obtener detalles al interactuar con los segmentos siempre es aconsejable.</p></li>
+<li><p><strong>Limitación de Niveles</strong>. También es importante limitar el número de niveles a representar para evitar la saturación visual y garantizar la legibilidad.</p></li>
+</ul>
+</section>
+</section>
+<section id="gráfico-de-barras-apilado-100" class="level4" data-number="4.3.0.7">
+<h4 data-number="4.3.0.7" data-anchor-id="gráfico-de-barras-apilado-100"><span class="header-section-number">4.3.0.7</span> Gráfico de barras apilado 100%</h4>
+<p>Para cerrar el capítulo recurrimos de nuevo a los gráficos de barras. Estas representaciones a pesar de ser las más sencillas, suelen ser las más utilizadas por su facilidad de construcción e interpretación. En línea con el ejemplo de la encuesta sobre el uso de las redes sociales, veíamos como el gráfico de barras apilado no llegaba a ser la opción más adecuada debido, principalmente, a que cada generación tenía una cantidad diferente de respuestas y por tanto, resultaba complicado comparar subcategorías entre sí. La solución: apilar barras al 100%. El <strong>gráfico apilado de barras al 100%</strong> se construye a partir del gráfico de barras apilado relativizando cada una de ellas a su total. Así, para casos como el de esta encuesta, resultará más sencillo identificar qué subcategoría es mayor o menor según en qué grupo se encuentre.</p>
+<div>
+
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/social-media-stacked-bar-2.png" class="img-fluid figure-img"></p>
+<figcaption>Gráfico de barras apiladas verticales al 100% sobre el tiempo de uso de redes sociales en distintas generaciones.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/social-media-stacked-bar-thin.png" class="img-fluid figure-img"></p>
+<figcaption>Gráfico de barras apiladas horizontales al 100% sobre el tiempo de uso de redes sociales en distintas generaciones.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Las consideraciones de este gráfico serían las mismas que hemos tenido en cuenta sobre los gráficos de barras apilados. Especialmente, es importante añadir etiquetas o especificar bien sobre el gráfico bien sobre el texto que acompañe al gráfico el total de cada grupo en caso de que estos tengan tamaños diferentes, para nodar lugar a interpretaciones erróneas.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="distribuciones" class="level2" data-number="4.4">
+<h2 data-number="4.4" data-anchor-id="distribuciones"><span class="header-section-number">4.4</span> Distribuciones</h2>
+<p>Para entender un conjunto de datos, es importante conocer primero cómo se distribuye cada una de las variables que lo conforman. Para ello son útiles los gráficos de distribución. Éstos nos permiten saber más acerca de la naturaleza de la variable, cómo se comporta y si sigue ciertos patrones que se repiten reiteradamente en eventos similares.</p>
+<p>Existen ciertas distribuciones conocidas por todos nosotros. Una de ellas, la <strong>distribución Normal</strong>, también llamada de Gauss. Esta distribución tiene forma de campana y está presente en la mayor parte de eventos naturales. Por ejemplo, en la distribución de alturas de un grupo de alumnas y alumnos de una clase. Pero existen otras distribuciones que, aunque no son tan conocidas, también aparecen en el día a día. Es el caso de la <strong>distribución Geométrica</strong>, que sigue el año de acuñación de las monedas, o la <strong>Exponencial</strong>, que sigue el crecimiento de número de caso de una pandemia.</p>
+<p>Las distribuciones que solemos representar en la práctica, son distribuciones empíricas, es decir, representan las frecuencia de ocurrencia de los valores que observamos experimentalmente. Sin embargo, los gráficos de distribución también pueden representar la probabilidad de ocurrencia de ciertos valores de una variable de forma teórica. En esos casos, se trata de <strong>distribuciones de densidad</strong>.</p>
+<p>Centrándonos en las distribuciones empíricas, veremos cómo representar la frecuencia de datos categóricos, a través de un <strong>gráfico de barras</strong>, y de datos continuos, a través del <strong>histograma</strong>, <strong>distribución de densidad</strong> o <strong>boxplot</strong>.</p>
+<p>Al final de este capítulo, también veremos una combinación de todos ellos más compleja que permite en un mismo gráfico, obtener mayor información del conjunto de datos.</p>
+<p>En este caso, trabajaremos con los datos de la NBA, la liga de baloncesto de EEUU y una de las ligas más conocidas del mundo. Se trata de datos de la temporada de 2021-2022 acerca de los puntos metidos y minutos jugados en cada partido por los jugadores de los Lakers en la NBA. En concreto, las variables del dataset son las siguientes:</p>
+<ul>
+<li><strong>fecha_partido</strong>: Variable tipo <em>date</em>. Fecha en la que ha tenido lugar el encuentro.</li>
+<li><strong>resultado</strong>: Variable tipo <em>factor</em>. Indica si el partido ha sido ganado o perdido.</li>
+<li><strong>nombre_jugador</strong>: Variable tipo <em>character</em>. Nombre del jugador de la NBA.</li>
+<li><strong>minutos</strong>: Variable de tipo <em>integer</em>. Número de minutos jugados en total en ese partido.</li>
+<li><strong>puntos</strong>: Variable de tipo <em>integer</em>. Número de puntos metidos por el jugador durante el partido.</li>
+<li><strong>oponente</strong>: Variable tipo <em>character</em>. Nombre del equipo oponente de la NBA.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 15%">
+<col style="width: 25%">
+<col style="width: 12%">
+<col style="width: 11%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>fecha_partido</th>
+<th>resultado</th>
+<th>nombre_jugador</th>
+<th>minutos</th>
+<th>puntos</th>
+<th>oponente</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2021-10-19</td>
+<td>Perdido</td>
+<td>Russell Westbrook</td>
+<td>35</td>
+<td>8</td>
+<td>Warriors</td>
+</tr>
+<tr class="even">
+<td>2021-10-19</td>
+<td>Perdido</td>
+<td>Avery Bradley</td>
+<td>8</td>
+<td>6</td>
+<td>Warriors</td>
+</tr>
+<tr class="odd">
+<td>2021-10-19</td>
+<td>Perdido</td>
+<td>Anthony Davis</td>
+<td>39</td>
+<td>33</td>
+<td>Warriors</td>
+</tr>
+<tr class="even">
+<td>2021-10-19</td>
+<td>Perdido</td>
+<td>DeAndre Jordan</td>
+<td>13</td>
+<td>2</td>
+<td>Warriors</td>
+</tr>
+<tr class="odd">
+<td>2021-10-19</td>
+<td>Perdido</td>
+<td>LeBron James</td>
+<td>37</td>
+<td>34</td>
+<td>Warriors</td>
+</tr>
+<tr class="even">
+<td>2021-10-19</td>
+<td>Perdido</td>
+<td>Carmelo Anthony</td>
+<td>26</td>
+<td>9</td>
+<td>Warriors</td>
+</tr>
+</tbody>
+</table>
+<section id="gráfico-de-frecuencias" class="level4" data-number="4.4.0.1">
+<h4 data-number="4.4.0.1" data-anchor-id="gráfico-de-frecuencias"><span class="header-section-number">4.4.0.1</span> Gráfico de frecuencias</h4>
+<p><em>¿Cuántos partidos se han jugado contra los Lakers en este temporada?</em> Cada equipo ha jugado diferente número de partidos. Con un diagrama de barras podemos saber cuántos partidos ha jugado cada equipo.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/distributions-nba-freq-col.png" class="img-fluid figure-img"></p>
+<figcaption>Diagrama de barras de la distribución de frecuencias de los partidos jugados por cada uno de los equipos de la NBA contra los LA Lakers en la temporada 2022. Fuente: NBA</figcaption>
+</figure>
+</div>
+<p>Aunque en esta ocasión recurrimos a un diagrama de barras, la mayor parte de gráficos vistos en el capítulo de magnitudes podrían utilizarse también para representar las frecuencias o distribuciones de variables categóricas. El diagrama de barras permite orientación tanto vertical como horizontal.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/distributions-nba-freq-bar.png" class="img-fluid figure-img"></p>
+<figcaption>Diagrama de barras horizontal de la distribución de frecuencias de los partidos jugados por cada uno de los equipos de la NBA contra los LA Lakers en la temporada 2022.</figcaption>
+</figure>
+</div>
+<section id="consideraciones-7" class="level6" data-number="4.4.0.1.0.1">
+<h6 data-number="4.4.0.1.0.1" data-anchor-id="consideraciones-7"><span class="header-section-number">4.4.0.1.0.1</span> Consideraciones</h6>
+<ul>
+<li><p><strong>Color</strong>. El color en cualquier gráfico de distribución debe ser <strong>único</strong>. Es común utilizar paletas cualitativas al segregar por grupo.</p></li>
+<li><p><strong>Grosor barras</strong>. Por norma general, debe existir una separación considerable entre cada una de las barras, para marcar que se trata de una variable categórica.</p></li>
+<li><p><strong>Bordes</strong>. La mejor opción suele ser eliminar los bordes de las barras, ya que la forma en sí de la barra no nos proporciona información adicional. En cambio en los gráficos de densidad que veremos más adelante sí nos interesa remarcar la forma de la función, por eso se suele mantener la línea exterior que marca el área.</p></li>
+</ul>
+</section>
+</section>
+<section id="histograma" class="level4" data-number="4.4.0.2">
+<h4 data-number="4.4.0.2" data-anchor-id="histograma"><span class="header-section-number">4.4.0.2</span> Histograma</h4>
+<p>Pensemos ahora como representaríamos la distribución de puntos anotados en toda la temporada por uno de los jugadores, por ejemplo, LeBron James. Utilizaríamos entonces, un histograma donde el eje x recoge los puntos anotados por este jugador en forma de intervalos o de forma discretizada.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/histogram-9.png" class="img-fluid figure-img"></p>
+<figcaption>Histograma del número de 9 bins sobre el número de puntos anotados por LeBron James en diferentes partidos de la temporada 2022 de la NBA.</figcaption>
+</figure>
+</div>
+<p>En la mayoría de los partidos LeBron ha marcado entre 30 y 33 puntos y en tan solo un partido, más de 40 puntos. Como vemos, el histograma nos permite visualizar la estructura de una variable a través de barras de anchura equitativa y altura proporcional a la población de la variable. El rango de la variable numérica es dividido en intervalos donde la altura de la barra representa la densidad de población en cada uno de ellos. Los intervalos son inclusivos por uno de los lados, por ello no se debe dejar espacio entre las barras o bien, este espacio debe ser muy reducido.</p>
+<section id="consideraciones-8" class="level6" data-number="4.4.0.2.0.1">
+<h6 data-number="4.4.0.2.0.1" data-anchor-id="consideraciones-8"><span class="header-section-number">4.4.0.2.0.1</span> Consideraciones</h6>
+<ul>
+<li><strong>Tamaño del intervalo o número de <em>bins</em> </strong>. Es importante definir de antemano cuál es el número adecuado de intervalos para la distribución. Debería ser lo suficientemente grande para recoger las variaciones de densidad de la población, pero sin ser demasiado granular, para ser robustos en la estimación de la forma de la distribución. Es decir, en caso de que la muestra de datos cambiase, ¿el histograma mantiene una forma similar?</li>
+</ul>
+<div>
+
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/histogram-6.png" class="img-fluid figure-img"></p>
+<figcaption>Histograma de 6 bins del número de puntos anotados por LeBron James durante la temporada 2022 de la NBA. El histograma es demasiado general.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/histogram-13.png" class="img-fluid figure-img"></p>
+<figcaption>Histograma de 9 bins del número de puntos anotados por LeBron James durante la temporada 2022 de la NBA. El histograma es demasiado granular.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li><p><strong>Extremos de los intervalos</strong>. Los intervalos del ejemplo están formados por números enteros, es decir, no permitimos que el valor inferior o superior del intervalo estimado contenga dígitos. Esto mejora la interpretabilidad de la distribución dado que en un partido de baloncesto no es posible marcar medio punto o una fracción de punto.</p></li>
+<li><p><strong>Etiquetas de los ejes</strong>. Es preferible que la etiquetas muestren el intervalo concreto al que se refiere cada barra. Esta es una forma muy sencilla de indicar que se trata es un histograma y, por lo tanto, que se está representando una estimación de una variable continua (y no una visualización de frecuencias exacta para cada valor de x).</p></li>
+<li><p><strong>Colores</strong>. Utiliza solamente un color para el gráfico. Es un error representar cada barra de un color diferente, a excepción de querer destacar un intervalo en concreto por algún motivo.</p></li>
+</ul>
+<div>
+
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/histogram-groups-stacked.png" class="img-fluid figure-img"></p>
+<figcaption>Histograma apilado del número de puntos anotados por LeBron James y Anthony Davis durante la temporada 2022 de la NBA.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/histogram-groups-identity.png" class="img-fluid figure-img"></p>
+<figcaption>Histograma superpuesto del número de puntos anotados por LeBron James y Anthony Davis durante la temporada 2022 de la NBA.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/histogram-groups-facets.png" class="img-fluid figure-img"></p>
+<figcaption>Histograma en facetas del número de puntos anotados por LeBron James y Anthony Davis durante la temporada 2022 de la NBA.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>En general al trabajar por grupos es más aconsejable añadir facetas que superponer o apilar valores del histograma. Esto dificulta la interpretación del histograma en gran medida.</p>
+<ul>
+<li><strong>Espacio entre barras</strong>. Las barras no deben incluir espacio entre ellas más allá de la separación que indica la terminación y el comienzo de una nueva barra. Se trata de una distribución continua, y por tanto, no es una buena práctica el dejar mucho espacio entre ellas.</li>
+</ul>
+<p>El histograma no es la única opción para representar distribuciones de variables continuas, el diagrama de densidad, el box plot o el violin plot son algunas alternativas que veremos a continuación.</p>
+</section>
+</section>
+<section id="gráfico-de-densidad" class="level4" data-number="4.4.0.3">
+<h4 data-number="4.4.0.3" data-anchor-id="gráfico-de-densidad"><span class="header-section-number">4.4.0.3</span> Gráfico de densidad</h4>
+<p>Un gráfico similar al anterior, que nos aporta prácticamente la misma información, es el <strong>gráfico de densidad</strong>. La diferencia con el histograma es que la densidad de la variable se estima de forma continua en lugar de por intervalos.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/density.png" class="img-fluid figure-img"></p>
+<figcaption>Gráfico de densidad del número de puntos anotados por LeBron James durante la temporada 2022 de la NBA.</figcaption>
+</figure>
+</div>
+<p>En los gráficos de área o de densidad, es habitual añadir transparencia al color de relleno, en especial para remarcar la forma concreta de la distribución.</p>
+<p>Por otro lado, también es habitual indicar dónde se sitúa la mediana de la distribución.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/density-median.png" class="img-fluid figure-img"></p>
+<figcaption>Gráfico de densidad incluyendo la mediana del número de puntos anotados por LeBron James durante la temporada 2022 de la NBA.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El eje y puede indicar otros estadísticos además de la estimación de la densidad proporcional al total, también se puede indicar a través de al frecuencia de valores que representa o bien la estimación de la densidad escalada a un máximo de 1. Lo más habitual es la densidad proporcional al total.</p>
+</div>
+</div>
+<section id="consideraciones-9" class="level6" data-number="4.4.0.3.0.1">
+<h6 data-number="4.4.0.3.0.1" data-anchor-id="consideraciones-9"><span class="header-section-number">4.4.0.3.0.1</span> Consideraciones</h6>
+<ul>
+<li><strong>Color</strong>. Utilizaremos solamente un color. Evitar degradados o cualquier trama sobre el gráfico es lo más aconsejable. En caso de trabajar con varias variables, podemos utilizar paletas cualitativas e incluso añadir transparencia sobre el color para distinguir los grupos claramente en caso de solapamiento.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/density-groups.png" class="img-fluid figure-img"></p>
+<figcaption>Gráfico de densidad del número de puntos anotados por LeBron James y Anthony Davis durante la temporada 2022 de la NBA.</figcaption>
+</figure>
+</div>
+<ul>
+<li><p><strong>Bordes</strong>. El grosor de la línea exterior, aunque es opcional, es preferible mantenerlo y de ser así, con un grosor ligero y del mismo color que el relleno. Esto permitirá definir la forma de la distribución sin distraer al lector.</p></li>
+<li><p><strong>Puntos distribución</strong>. Se pueden añadir puntos agitados aleatoriamente al gráfico de distribución con el objetivo de remarcar la densidad del grupo. Para casos donde el volumen de datos sea alto, añadir transparencia a los puntos y reducir su tamaño facilitará la lectura de la visualización.</p></li>
+</ul>
+</section>
+</section>
+<section id="box-plot" class="level4" data-number="4.4.0.4">
+<h4 data-number="4.4.0.4" data-anchor-id="box-plot"><span class="header-section-number">4.4.0.4</span> Box plot</h4>
+<p><em>Otros nombres: Diagrama de caja</em></p>
+<p>El histograma y el gráfico de densidad nos dan información acerca de la distribución de los datos en cuanto a su frecuencia/densidad. Sin embargo, en ocasiones, estadísticos resumen son suficientes para tener una idea a priori sobre la desviación y apuntamiento de los datos.</p>
+<p>El <strong>Box Plot</strong> es un gráfico que resume precisamente esta información en forma de caja, donde los cuartiles definen los extremos de la caja y la mediana, la línea interior de la misma. Además, contiene unos <em>bigotes</em> o bisagras que representan el máximo y el mínimo valor de la variable sin tener en cuenta los outliers. Los puntos a los extremos y fuera de la caja son de hecho estos outliers, las observaciones que se sitúan a una distancia de +- 1.5 * rango intercuartículico de la distribución.</p>
+<p>En el ejemplo siguiente vamos a utilizar diversos boxplot para representar los puntos anotados por cada uno de los jugadores en cada partido de la temporada.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/boxplot.png" class="img-fluid figure-img"></p>
+<figcaption>Box Plot del número de puntos anotados por cada jugador durante la temporada 2022 de la NBA.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un truco para que el gráfico sea más legible es ordenar la variable categórica de forma descendente por la variable numérica. Es decir, ordenar el nombre del jugador por el número de puntos anotados. De esta forma conseguiremos que la audiencia siga el gráfico de izquierda a derecha, empezando por los jugadores con mayor número de anotaciones, terminando por los menos han debutado en la cancha.</p>
+</div>
+</div>
+<p>En el gráfico vemos cajas más largas y cajas más cortas. El tamaño de la caja indica la amplitud de la distribución. Es decir, cuán regular es un jugador en sus anotaciones. Podríamos decir que Carmelo Anthony, es más regular que su compañero Malik Monk, quien ha lelgado a marcar desde ningún punto hasta más de 25 puntos en un solo partido (contra los Miami Heat, por si alguien se lo preguntaba).</p>
+<p>Pero, <em>¿qué pasa con Trevor Ariza o con los últimos 5 de la fila?</em> Probablemente, estos jugadores han salido poco a la cancha. Veamos el número de partidos de cada jugador de los LA Lakers recogido en la siguiente tabla:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Jugador</th>
+<th>Número de partidos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anthony Davis</td>
+<td>27</td>
+</tr>
+<tr class="even">
+<td>Austin Reaves</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Avery Bradley</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>Carmelo Anthony</td>
+<td>38</td>
+</tr>
+<tr class="odd">
+<td>Chaundee Brown Jr.</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Darren Collison</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>DeAndre Jordan</td>
+<td>27</td>
+</tr>
+<tr class="even">
+<td>Dwight Howard</td>
+<td>28</td>
+</tr>
+<tr class="odd">
+<td>Isaiah Thomas</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Jay Huff</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Jemerrio Jones</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Kent Bazemore</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>LeBron James</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td>Malik Monk</td>
+<td>33</td>
+</tr>
+<tr class="odd">
+<td>Mason Jones</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Rajon Rondo</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<td>Russell Westbrook</td>
+<td>38</td>
+</tr>
+<tr class="even">
+<td>Sekou Doumbouya</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Stanley Johnson</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Talen Horton-Tucker</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>Trevor Ariza</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Wayne Ellington</td>
+<td>27</td>
+</tr>
+</tbody>
+</table>
+<p>Vemos que no todos ellos han jugado el mismo número de partidos. Por ello, es interesante añadir al gráfico las observaciones sobre cada uno de los box plot, para tener una idea de la densidad de puntos, véase partidos jugados de cada jugador.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/boxplot-jitter.png" class="img-fluid figure-img"></p>
+<figcaption>Box Plot del número de puntos anotados por cada jugador durante la temporada 2022 de la NBA.</figcaption>
+</figure>
+</div>
+<p>Así vemos, por ejemplo, que Isaiah Thomas, a pesar de estar entre los primeros jugadores del equipo en cuanto a puntos anotados, ha jugado muchos menos partidos que el resto, y sí, ha destacado en algún partido, pero no ha anotado de forma tan regular como otros jugadores.</p>
+<section id="consideraciones-10" class="level6" data-number="4.4.0.4.0.1">
+<h6 data-number="4.4.0.4.0.1" data-anchor-id="consideraciones-10"><span class="header-section-number">4.4.0.4.0.1</span> Consideraciones</h6>
+<ul>
+<li><p><strong>Color</strong>. Como anteriores ocasiones, debe utilizarse un único color para todos los elementos del box plot, incluso para todos los box plot. Solo intercalaremos tonalidades cuando sea un número de grupos reducido, queramos diferenciar o remarcar cada uno de ellos o cuando solapemos visualizaciones, algo poco recomendado en los diagramas de caja. El interior de la caja puede colorearse o bien sin relleno.</p></li>
+<li><p><strong>Líneas</strong>. Las líneas tanto del interior como del borde de la caja deben definirse de un grosor fino y mantenerse del mismo color que el interior de la caja. Estas líneas sirven de referencia, nunca deben destacar sobre el resto de elementos a no ser que el contexto lo requiera.</p></li>
+<li><p><strong>Outliers</strong>. Representar los outliers es algo opcional. De hecho, en este ejemplo es sencillo leerlos e interpretarlos pero podría no ser el caso, especialmente para datos muy dispersos o de gran volumnen, ya que añadirán mucha distorsión a la visualización incluso podrían provocar que la caja se redujera a una línea si se trata de valores extremos.</p></li>
+<li><p><strong>Puntos distribución</strong>. Será aconsejable añadir puntos agitados aleatoriamente al gráfico de distribución en casos como el anterior, cuando se requiera mostrar la densidad del grupo. Para casos donde el volumen de datos sea alto, añadir transparencia a los puntos y reducir su tamaño facilitará la lectura de la visualización.</p></li>
+</ul>
+</section>
+</section>
+<section id="violin-plot" class="level4" data-number="4.4.0.5">
+<h4 data-number="4.4.0.5" data-anchor-id="violin-plot"><span class="header-section-number">4.4.0.5</span> Violin Plot</h4>
+<p>Lo interesante, al añadir las observaciones, es que podemos saber más sobre la distribución de la variable en cada grupo. En este dataset de casi 400 observaciones es sencillo de analizar, sin embargo, ¿qué pasaría si contásemos con miles de datos? ¿cómo podríamos resumir toda la información?</p>
+<p>Como decíamos, un boxplot queda limitado especialmente por los outliers u observaciones más dispersas. La respuesta es a través del <strong>gráfico de violín</strong> o <strong>violin plot</strong>.El violin plot es una curva de densidad reflejada que define la forma de la distribución de los datos.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/violin.png" class="img-fluid figure-img"></p>
+<figcaption>Gráficos de violín del número de partidos perdidos y ganados de los Lakers durante la temporada 2022 de la NBA.</figcaption>
+</figure>
+</div>
+<p>Sin duda, la distribución se concentra en alrededor de 120 punto marcados en los partidos ganados, frente a menos de 100 en los partidos perdidos.</p>
+<section id="consideraciones-11" class="level6" data-number="4.4.0.5.0.1">
+<h6 data-number="4.4.0.5.0.1" data-anchor-id="consideraciones-11"><span class="header-section-number">4.4.0.5.0.1</span> Consideraciones</h6>
+<ul>
+<li><strong>Color</strong>. En raras ocasiones, necesitaremos aplicar distintos colores para distintos violin plots ya que no es habitual representar este gráfico superpuesto. Sin embargo, puede aplicarse diferentes tonalidades para remarcar el mensaje.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/violin-groups.png" class="img-fluid figure-img"></p>
+<figcaption>Gráficos de violín del número de partidos perdidos y ganados de los Lakers durante la temporada 2022 de la NBA.</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Parámetro de suavizado</strong>. El parámetro de suavizado de la distribución permite estimar de forma más robusta o más precisa la densidad de la población. Un parámetro más pequeño, sobreajustará los datos de muestra, mientras que un parámetro demasiado alto, provocará que se pierda parte de la forma que define la distribución.</li>
+</ul>
+<div>
+
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/violin-1.png" class="img-fluid figure-img"></p>
+<figcaption>Gráficos de violín del número de partidos perdidos y ganados de los Lakers durante la temporada 2022 de la NBA con un paráemtro de suavizado = 1.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/violin-10.png" class="img-fluid figure-img"></p>
+<figcaption>Gráficos de violín del número de partidos perdidos y ganados de los Lakers durante la temporada 2022 de la NBA con un paráemtro de suavizado = 10.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Se pueden aplicar aquí el resto de consideraciones de los gráficos de densidad.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="raincloud" class="level4" data-number="4.4.0.6">
+<h4 data-number="4.4.0.6" data-anchor-id="raincloud"><span class="header-section-number">4.4.0.6</span> Raincloud</h4>
+<p>En esta ocasión, veremos una alternativa que nos permite llegar a una visualización más compleja que nos aporta todo las ventajas de los gráficos de distribución aunque al precio de ser más complejos, por estar compuestos por todos los anteriores. Se trata del <em>raincloud</em>, traducido como <strong>nubes de lluvia</strong>. Estos gráficos combinan la mitad de los plots de violín, con los diagramas de caja y las observaciones dispersas.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/raincloud.png" class="img-fluid figure-img"></p>
+<figcaption>Raincloud del número de partidos perdidos y ganados de los Lakers durante la temporada 2022 de la NBA</figcaption>
+</figure>
+</div>
+</section>
+<section id="gráfico-de-contornos" class="level4" data-number="4.4.0.7">
+<h4 data-number="4.4.0.7" data-anchor-id="gráfico-de-contornos"><span class="header-section-number">4.4.0.7</span> Gráfico de contornos</h4>
+<p>Aunque en la mayoría de las ocasiones nos encontraremos con gráficos de densidad unidimensionales, también es posible representar la densidad de dos variables simultáneamente. A estos gráficos se les denomina, como bien se podrá intuir, <strong>gráficos de densidad en 2D</strong>, una visualización que muestra la concentración de datos en un espacio bidimensional. Este tipo de gráfico es útil para identificar patrones, áreas de alta concentración y relaciones entre dos variables.</p>
+<p>Entre los gráficos de densidad en 2D más frecuentes se encuentra el <strong>contour plot</strong> o gráfico de contornos. Este tipo de gráfico muestra líneas que conectan puntos con la misma densidad, similar a las curvas de nivel en un mapa topográfico. Los contornos indican áreas de igual densidad y permiten visualizar la distribución y concentración de los datos en dos dimensiones.</p>
+<p>Cada una de las líneas delimita las regiones de alta y baja densidad facilitando la comprensión de la distribución espacial de los datos. Es útil para identificar patrones, como la presencia de múltiples modos o concentraciones en el conjunto de datos.</p>
+<p>Así pues en el ejemplo, vemos que la especie Chinstrap posee dos zonas diferentes de mayor concentración de puntos frente a las otras dos especies de pingüinos, que tan solo cuentan con un punto modal. La separación de las líneas nos indica una mayor dispersión de individuos, mientras que líneas más cercanas, sugieren una mayor concentración de puntos en la zona.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/density-2d.png" class="img-fluid figure-img"></p>
+<figcaption>Gráfico de densidad 2D de las mediciones del tamaño de tres especies de pingüinos observadas en las islas del archipiélago Palmer, en la Antártida.</figcaption>
+</figure>
+</div>
+<p>Otras opciones para representar la densidad en 2D, son los gráficos de densidad de puntos hexagonales que veremos a continuación, y los archiconocidos mapas de calor o heatmaps que veremos en la próxima sección sobre dispersión.</p>
+<p>Se hizo famoso aplicado a las anomalias de la temperatura global mostrando el efecto del cambio climatico, los llamados <em>warming stripes</em>.</p>
+<p><img src="img/barcode.png" class="img-fluid"></p>
+</section>
+<section id="hexdensity" class="level4" data-number="4.4.0.8">
+<h4 data-number="4.4.0.8" data-anchor-id="hexdensity"><span class="header-section-number">4.4.0.8</span> Hexdensity</h4>
+<p>El gráfico de densidad hexagonal se utiliza para representar la distribución de puntos en un espacio bidimensional. Es especialmente útil para grandes conjuntos de datos donde los puntos pueden superponerse, haciendo difícil visualizar patrones y concentraciones en un gráfico de dispersión tradicional.</p>
+<p>Este gráfico se caracteriza por la forma hexagonal de las celdas que lo componen, en lugar de las más habituales cuadradas. La forma hexagonal es preferida porque reduce el sesgo direccional y se adapta mejor a la percepción visual. Cada una de las celdas se muestra con una intensidad de color diferente en función de la densidad de puntos que representa. En general, si la celda ilustra una densidad alta, se suele rellenar con intensidades más altas o colores más oscuros.</p>
+<p>La ventaja de este gráfico es que permite una visualización clara de la distribución de datos cuando hay una gran cantidad de puntos y evita el solapamiento de puntos característico de los gráficos de dispersión con muchos datos.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/hex.png" class="img-fluid figure-img"></p>
+<figcaption>Densidad de la renovación estacional de colonias de abejas</figcaption>
+</figure>
+</div>
+</section>
+<section id="gráfico-de-densidad-en-3d" class="level4" data-number="4.4.0.9">
+<h4 data-number="4.4.0.9" data-anchor-id="gráfico-de-densidad-en-3d"><span class="header-section-number">4.4.0.9</span> Gráfico de densidad en 3D</h4>
+<p>Para cerrar el capítulo veremos como visualizar la densidad en 3D, permitiendo estudiar la concentración de puntos en un espacio tridimensional. Los más extendidos, son los gráficos de superficie de densidad. Estos gráficos representan la densidad de los datos en una superficie tridimensional, donde la altura de la superficie indica la densidad de puntos.</p>
+<p>Es especialmente útil para analizar relaciones y patrones complejos en conjuntos de datos con tres variables como la del ejemplo.</p>
+<p><img src="img/density-3d.png" class="img-fluid"></p>
+<p>En este gráfico, el color y la altura indica áreas de alta densidad de puntos, mientras que superficies más claras y bajas, menor densidad.</p>
+<p>Otras opciones de gráficos de densidad en 3D, son los Voxeles, una extensión de los píxeles a tres dimensiones, creando una estructura de celdas cúbicas que indican la densidad dentro de cada celda, y los gráficos de Contornos en 3D, que similar a los gráficos de contornos en 2D, pero extendidos a tres dimensiones, muestran líneas o superficies de igual densidad en un espacio tridimensional.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./cap3.html" class="pagination-link" aria-label="Los principios de la visualización">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Los principios de la visualización</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./cap5.html" class="pagination-link" aria-label="El color como lenguaje">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">El color como lenguaje</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

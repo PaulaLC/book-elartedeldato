@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.52">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Estadística: La ciencia de datos – El arte del dato bien contado</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./cap2.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cap1.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Estadística: La ciencia de datos</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">El arte del dato bien contado</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Estadística: La ciencia de datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El dato en la práctica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Los principios de la visualización</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Elegir el gráfico adecuado</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">El color como lenguaje</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Diseñar para comunicar</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Storytelling con datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Las 10 claves para una buena visualización de datos</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contenido</h2>
+   
+  <ul>
+  <li><a href="#qué-es-un-dato" id="toc-qué-es-un-dato" class="nav-link active" data-scroll-target="#qué-es-un-dato"><span class="header-section-number">1.1</span> ¿Qué es un dato?</a></li>
+  <li><a href="#tipos-de-datos" id="toc-tipos-de-datos" class="nav-link" data-scroll-target="#tipos-de-datos"><span class="header-section-number">1.2</span> Tipos de datos</a></li>
+  <li><a href="#distribuciones" id="toc-distribuciones" class="nav-link" data-scroll-target="#distribuciones"><span class="header-section-number">1.3</span> Distribuciones</a></li>
+  <li><a href="#medidas" id="toc-medidas" class="nav-link" data-scroll-target="#medidas"><span class="header-section-number">1.4</span> Medidas</a></li>
+  <li><a href="#outliers" id="toc-outliers" class="nav-link" data-scroll-target="#outliers"><span class="header-section-number">1.5</span> Outliers</a></li>
+  <li><a href="#qué-es-inferir-de-los-datos-a-la-población" id="toc-qué-es-inferir-de-los-datos-a-la-población" class="nav-link" data-scroll-target="#qué-es-inferir-de-los-datos-a-la-población"><span class="header-section-number">1.6</span> ¿Qué es inferir? De los datos a la población</a></li>
+  <li><a href="#cómo-inferimos-probabilidad-modelos-muestreo" id="toc-cómo-inferimos-probabilidad-modelos-muestreo" class="nav-link" data-scroll-target="#cómo-inferimos-probabilidad-modelos-muestreo"><span class="header-section-number">1.7</span> Cómo inferimos: probabilidad, modelos, muestreo</a>
+  <ul class="collapse">
+  <li><a href="#error-muestral" id="toc-error-muestral" class="nav-link" data-scroll-target="#error-muestral">Error muestral</a></li>
+  <li><a href="#estimación-paramétrica" id="toc-estimación-paramétrica" class="nav-link" data-scroll-target="#estimación-paramétrica">Estimación paramétrica</a></li>
+  <li><a href="#probabilidad" id="toc-probabilidad" class="nav-link" data-scroll-target="#probabilidad">Probabilidad</a></li>
+  </ul></li>
+  <li><a href="#variables-y-distribuciones" id="toc-variables-y-distribuciones" class="nav-link" data-scroll-target="#variables-y-distribuciones"><span class="header-section-number">1.8</span> Variables y distribuciones</a></li>
+  <li><a href="#relaciones-entre-variables.-correlación-y-causalidad" id="toc-relaciones-entre-variables.-correlación-y-causalidad" class="nav-link" data-scroll-target="#relaciones-entre-variables.-correlación-y-causalidad"><span class="header-section-number">1.9</span> Relaciones entre variables. Correlación y causalidad</a></li>
+  <li><a href="#regresión" id="toc-regresión" class="nav-link" data-scroll-target="#regresión"><span class="header-section-number">1.10</span> Regresión</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Estadística: La ciencia de datos</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>La ciencia ha tratado de entender durante siglos el mundo que nos rodea. Si por algo se caracteriza la etapa actual en la que estamos viviendo es por la cantidad de datos que se producen diariamente. Se estima que en 2025 se estarán generando 463 exabytes de datos cada día en cualquier parte del planeta<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, lo equivalente a una montaña de smartphones de 1 TB de almacenamiento de casi el tamaño del Teide. (Nota: Sea un smartphone 7,4 mm y capacidad de 1 TB, 7,4 mm × 463×10^6 smartphones = 3.426 km, donde la altura del Teide es 3.718 m). De hecho, dada la cantidad que esto supone, creo que cualquier estimación que se haga sobre este valor nunca va a ser lo suficientemente precisa; entonces, tal vez, olviden el dato anterior que les hemos dado.</p>
+<p>El mundo cambia, y muy deprisa; por ello es esencial comprenderlo, analizarlo y almacenar toda la información posible para que más adelante las futuras poblaciones u otras especies que gobiernen el universo conozcan la historia y sean capaces de prosperar y aprender de todas las huellas que hemos dejado. Cómo no, los datos son importantes; la pandemia vivida en 2020 ha marcado claramente un antes y un después en nuestra generación, y ha quedado patente la importancia de una buena colección de datos.</p>
+<p>Sin embargo, esto se viene haciendo desde muy atrás en un campo esencial de la Ciencia llamado <em>Estadística</em>. La Estadística es la ciencia que se ocupa de la colección, organización, análisis, interpretación e inferencia de los datos <span class="citation" data-cites="sep-statistics">(<a href="#ref-sep-statistics" role="doc-biblioref">Romeijn 2017</a>)</span>. A pesar de que el peso de la Estadística recae sobre la descripción de los datos, una parte esencial de la misma es la inferencia estadística cuya base es el cálculo de probabilidades o Teoría de la Probabilidad. La probabilidad es la rama de las matemáticas que mide la posibilidad de ocurrencia de un evento. <span class="citation" data-cites="Feller">(<a href="#ref-Feller" role="doc-biblioref">Feller 1968</a>)</span>. Esta disciplina se remonta al siglo VIII en Oriente Medio, con el estudio de la criptografía a manos de matemáticos.</p>
+<p>El <em>Libro de Mensajes Criptográficos</em> de Al-Khalil (717–786) contiene el primer uso de permutaciones y combinaciones para enumerar todas las posibles palabras árabes con y sin vocales <span class="citation" data-cites="Broemeling2011">(<a href="#ref-Broemeling2011" role="doc-biblioref">Broemeling 2011</a>)</span>. Aunque no fue hasta el siglo XVII cuando se empezó a desarrollar la teoría de la Probabilidad formalmente en la obra de Gerolamo Cardano, cuyo origen nace de su interés en el ámbito de las apuestas.</p>
+<p>Existen posteriores referencias al interés por la materia de otros ilustres matemáticos como Pascal, Fermat e incluso expertos de otras ramas científicas como el físico Huygens, siendo Bernoulli con su obra <em>Ars Conjectandi</em>, del latín <em>Arte de la Conjetura</em>, quien estableció las ideas principales de la Teoría de Probabilidad y otros temas sobre combinatoria. Pero una de las piezas clave en la Estadística es la obra <em>Natural and Political Observations upon the Bills of Mortality</em> de John Graunt y William Petty <span class="citation" data-cites="Willcox">(<a href="#ref-Willcox" role="doc-biblioref">Willcox 1938</a>)</span> de 1663, quienes desarrollaron los primeros métodos de recolección de datos y seguimiento del censo de población, bases de la demografía moderna. En la obra se describe la primera tabla de vida con las probabilidades de supervivencia, así como el análisis de listas de mortalidad para la estimación de la población londinense, la primera estimación de población conocida hasta la fecha. De hecho, el término Estadística proviene del alemán, <em>Statistik</em>, que se refería al análisis de datos del Estado. Por ende, es común hoy en día escuchar la confusión entre estadista y estadístico/a cuando nos queremos referir al profesional de esta materia. Aclaramos aquí que el estadista es un responsable político encargado de funciones del Estado.</p>
+<p>En resumen, vemos que la Estadística nace de la necesidad práctica de analizar datos recolectados, de la población, y que con el desarrollo de las matemáticas pudo llegar a una definición completa de Ciencia. Sin embargo, si a todo eso le sumamos el desarrollo posterior de la Ingeniería Informática y la Tecnología, nos daremos cuenta de la gran influencia y potencia de la maravillosa ciencia que es la Estadística.</p>
+<section id="qué-es-un-dato" class="level2" data-number="1.1">
+<h2 data-number="1.1" data-anchor-id="qué-es-un-dato"><span class="header-section-number">1.1</span> ¿Qué es un dato?</h2>
+<p>Hasta ahora hemos hablado de la importancia de almacenar, analizar y visualizar datos, pero todavía no nos hemos detenido a responder una pregunta aparentemente sencilla: <em>¿qué es exactamente un dato?</em></p>
+<p>En estadística, un dato puede entenderse como el valor que toma una variable para un determinado individuo u observación. Dicho de otra forma, es el resultado de observar, medir o registrar una característica de un elemento de estudio. Ese valor puede expresarse de muchas maneras: mediante un número, una palabra, una categoría, una fecha, una coordenada geográfica o incluso un símbolo. Lo importante no es su formato, sino aquello que representa.</p>
+<p>Pensemos, por ejemplo, en el número 3. Por sí solo no constituye un dato; es simplemente un número. Para que pueda considerarse un dato necesitamos saber qué representa. ¿Son tres grados de temperatura? ¿Tres canciones escuchadas? ¿Tres intentos para completar un nivel de un videojuego? ¿Tres horas de uso de una aplicación? El valor es exactamente el mismo, pero su significado cambia por completo dependiendo del contexto.</p>
+<p>Ese contexto es el que convierte un valor en un dato útil. Y para definirlo conviene responder, al menos, a tres preguntas: ¿qué representa?, ¿sobre quién o sobre qué se ha medido? y ¿a qué conjunto pertenece? Aunque puedan parecer cuestiones básicas, responderlas correctamente evita muchos de los errores que aparecen más adelante durante el análisis.</p>
+<p>La primera de ellas nos lleva a dos conceptos fundamentales en estadística: la variable y el individuo. Una variable es la característica que queremos observar o medir. Un individuo, en cambio, es cada uno de los elementos sobre los que realizamos esa observación. Ambos conceptos siempre aparecen juntos: toda variable necesita un individuo sobre el que medirse y todo individuo puede describirse mediante una o varias variables. Podemos pensar, por ejemplo, en una lista de reproducción de Spotify. En este caso, los individuos no serían los artistas, sino las propias canciones que forman parte de la lista. Sobre cada una de ellas podríamos registrar variables como su duración, el género musical, el año de publicación o el número de reproducciones. Cada uno de esos valores constituiría un dato distinto.</p>
+<p>La tercera pregunta hace referencia al conjunto del que proceden esos individuos. En un escenario ideal dispondríamos de todos ellos y hablaríamos de la población del estudio. Sin embargo, esto no siempre es posible. Si quisiéramos conocer la duración media de las canciones de Spotify, analizar una por una resultaría inviable. En su lugar, seleccionaríamos un subconjunto suficientemente representativo sobre el que realizar el estudio. A ese subconjunto lo denominamos muestra.</p>
+<p>Como puede observarse, todos estos conceptos están estrechamente relacionados. Un dato siempre representa el valor de una variable medida sobre un individuo que pertenece a una determinada población —o a una muestra de ella—. Entender esta relación resulta mucho más importante que memorizar las definiciones por separado, ya que constituye la base sobre la que se construye cualquier análisis estadístico.</p>
+<p>Antes de continuar conviene introducir una última distinción. Con frecuencia utilizamos las palabras dato e información como si fueran sinónimos, pero no significan lo mismo. Un dato es el valor registrado de una observación; la información aparece cuando esos datos se organizan, se interpretan y adquieren significado dentro de un contexto. Un conjunto de números aislados dice muy poco por sí mismo. Solo cuando sabemos qué representan y somos capaces de relacionarlos entre sí comienzan a responder preguntas.</p>
+<p>En las próximas secciones veremos que comprender estos conceptos no es solo una cuestión terminológica. Cuando trabajamos con datos reales, saber qué representa cada valor, sobre quién se ha medido y de dónde procede suele ser tan importante como el propio análisis. Esa es, precisamente, la diferencia entre manejar datos y comprenderlos.</p>
+</section>
+<section id="tipos-de-datos" class="level2" data-number="1.2">
+<h2 data-number="1.2" data-anchor-id="tipos-de-datos"><span class="header-section-number">1.2</span> Tipos de datos</h2>
+<p>Una parte fundamental en el análisis de datos es conocer los tipos de variables que existen. La clasificación más elemental se basa en el tipo de valor: numérico o cualitativo. Cuando la variable se compone de valores numéricos se denomina variable numérica o cuantitativa, como por ejemplo la temperatura en España en un momento determinado. Mientras que si la variable no es cuantificable hablaríamos de variable cualitativa o categórica. En ocasiones, también se le denominan factores. Pongamos por caso las diferentes regiones de España. A cada una de las regiones le llamamos categorías o niveles del factor. Como estas categorías no siguen un orden determinado, se llama variable categórica nominal. De otra forma, se la consideraría variable categórica ordinal. Además, también se puede profundizar en la clasificación de las variables cuantitativas. Si la variable puede tomar infinitos valores en la recta real, la variable es cuantitativa continua; y, en caso de que solo pudiese tomar valores dentro de un conjunto finito o numerable, estaríamos ante una variable discreta.</p>
+<p>El siguiente esquema muestra un resumen del párrafo anterior.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/tipos.png" class="img-fluid figure-img"></p>
+<figcaption>Tipos de variables</figcaption>
+</figure>
+</div>
+<p>Otros tipos especiales de variables son las fechas o datos temporales. Decimos que son <em>especiales</em> porque, según cómo se definan en el estudio, pertenecerían a una categoría u otra de entre las definidas anteriormente. Por ejemplo, si trabajamos con los meses de año, estaríamos ante una variable categórica ordinal, mientras que si lo hacemos sobre los días del mes de abril, véase 1,2,…, 30, hablaríamos de una variable numérica discreta.</p>
+<p>En esta misma línea de <em>datos especiales</em> nos encontramos con los datos circulares. Estos datos toman valores en la escala de 0º a 360º y hacen referencia a direcciones u orientaciones, y a fenómenos cíclicos como eventos ocurridos durante un día o un año.</p>
+<p>Las variables de tipo texto también pueden llevar a clasificaciones específicas cuando se trata, por ejemplo, de valores lógicos como 0/1 o TRUE/FALSE; estas se considerarían variables discretas binarias o dicotómicas, pues solo pueden tomar dos valores posibles. Finalmente, cualquier otro tipo de representación del dato puede (y debe) terminar clasificándose en alguno de los tipos primarios definidos anteriormente.</p>
+<p>A menudo, también nos podemos encontrar con intervalos, ratios o rankings. Los intervalos definen un rango concreto de valores que la variable puede tomar, indicando el primer y último valor plausible. Los <em>ratios</em> indican proporciones relativas entre dos cantidades. Algunos de los más comunes, los porcentajes, que indican la parte respecto a un total dividido en 100 unidades. Los <em>rankings</em> son datos ordenados —generalmente numéricos— que indican una preferencia o clasificación de un conjunto de individuos.</p>
+<p>Veamos el ejemplo de la siguiente tabla.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 28%">
+<col style="width: 5%">
+<col style="width: 19%">
+<col style="width: 6%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>position</th>
+<th>trend</th>
+<th>name</th>
+<th>explicit</th>
+<th>artists</th>
+<th>daily_plays</th>
+<th>url</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>unchanged</td>
+<td>Blinding Lights</td>
+<td>FALSE</td>
+<td>The Weeknd</td>
+<td>5534594</td>
+<td>https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>unchanged</td>
+<td>ROCKSTAR (feat. Roddy Ricch)</td>
+<td>TRUE</td>
+<td>DaBaby, Roddy Ricch</td>
+<td>4943716</td>
+<td>https://open.spotify.com/track/7ytR5pFWmSjzHJIeQkgog4</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>up</td>
+<td>Roses - Imanbek Remix</td>
+<td>TRUE</td>
+<td>SAINt JHN, Imanbek</td>
+<td>4818776</td>
+<td>https://open.spotify.com/track/24Yi9hE78yPEbZ4kxyoXAI</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>down</td>
+<td>Toosie Slide</td>
+<td>TRUE</td>
+<td>Drake</td>
+<td>4257351</td>
+<td>https://open.spotify.com/track/466cKvZn1j45IpxDdYZqdA</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>new</td>
+<td>GOOBA</td>
+<td>TRUE</td>
+<td>6ix9ine</td>
+<td>4182378</td>
+<td>https://open.spotify.com/track/4NhDYoQTYCdWHTvlbGVgwo</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>new</td>
+<td>THE SCOTTS</td>
+<td>TRUE</td>
+<td>THE SCOTTS, Travis Scott, Kid Cudi</td>
+<td>4034684</td>
+<td>https://open.spotify.com/track/39Yp9wwQiSRIDOvrVg7mbk</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>up</td>
+<td>Stuck with U (with Justin Bieber)</td>
+<td>FALSE</td>
+<td>Ariana Grande, Justin Bieber</td>
+<td>4004349</td>
+<td>https://open.spotify.com/track/4HBZA5flZLE435QTztThqH</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>up</td>
+<td>death bed (coffee for your head) (feat. beabadoobee)</td>
+<td>FALSE</td>
+<td>Powfu, beabadoobee</td>
+<td>3940214</td>
+<td>https://open.spotify.com/track/7eJMfftS33KTjuF7lTsMCx</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>up</td>
+<td>Don’t Start Now</td>
+<td>FALSE</td>
+<td>Dua Lipa</td>
+<td>3483227</td>
+<td>https://open.spotify.com/track/3PfIrDoz19wz7qK7tYeu62</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>down</td>
+<td>Dance Monkey</td>
+<td>FALSE</td>
+<td>Tones And I</td>
+<td>3146434</td>
+<td>https://open.spotify.com/track/1rgnBhdG2JDFTbYkYRZAku</td>
+</tr>
+</tbody>
+</table>
+<p>Fuente: https://glin.github.io/reactable/articles/spotify-charts/spotify-charts.html</p>
+<p>Los datos hacen referencia al <em>top 10</em> de canciones más escuchadas en Spotify en un momento concreto del tiempo. La variable posición sería una variable de preferencia, también numérica discreta siguiendo la clasificación más básica. La tendencia en este caso toma cuatro valores: <em>up</em>, <em>down</em>, <em>new</em> o <em>unchanged</em>, por lo tanto, se trata de una variable categórica (o factor), tal vez ordinal, ya que de ser cierta se podrían considerar <em>new</em> y <em>unchanged</em> en un nivel medio, <em>up</em> en un nivel superior y <em>down</em> en un nivel inferior. <em>Explicit</em> es una variable de tipo lógico y dicotómica, que indica si la canción tiene contenido explícito o no. Por otro lado, <em>Artist</em> indica el nombre del artista de la canción, variable categórica nominal; y <em>daily_plays</em>, el número de reproducciones diarias, que, como el lector podrá intuir fácilmente, se trata de una variable numérica discreta. Y por si el lector se lo pregunta, no podría ser continua porque no es posible tener 3254,52 reproducciones diarias. En realidad, si almacenásemos exactamente el tiempo de reproducción de cada <strong>canción</strong>, tal vez sí.</p>
+<p>Hasta el momento hemos visto los tipos de datos que pueden aparecer según la variable a la que pertenezcan, pero a menudo nos encontramos con datos que resumen otros datos, bien por el resultado de un conteo, o bien por referirse a una medida de posición dentro del rango de valores que puede tomar la variable. De hecho, este tipo de medidas son muy habituales hoy en día ya que son esenciales a la hora de trabajar en <em>Big Data</em>. En el último capítulo de esta parte hablaremos más a fondo sobre cómo tratar datos en <em>Big Data</em>, pero antes de ello sigamos aprendiendo más sobre los conceptos base.</p>
+</section>
+<section id="distribuciones" class="level2" data-number="1.3">
+<h2 data-number="1.3" data-anchor-id="distribuciones"><span class="header-section-number">1.3</span> Distribuciones</h2>
+<p>Los valores que observamos de una variable a menudo tienen un comportamiento intrínseco que la define. A ese comportamiento se le denomina distribución. Matemáticamente, la distribución asocia una probabilidad de ocurrencia de un suceso a cada uno de los valores posibles (o intervalos posibles) que la variable puede tomar; de ahí que sea esencial, en un análisis de datos, conocer la distribución de cada una de las variables de estudio. En el ejemplo de Spotify, veíamos cómo la variable <em>trend</em> tomaba cuatro valores concretos. La distribución de dicha variable sería el conjunto de las cuatro probabilidades asociadas a cada uno de esos valores. Imaginemos, por ejemplo, que la probabilidad de aparecer una canción nueva en el <em>top 10</em> sea 0,10, mientras que la de subir o bajar de puesto, 0,35 ambas, y la de no cambiar de puesto 0,20. Como vemos, si sumamos estas cuatro probabilidades el resultado es 1, que es la probabilidad total de todos los sucesos posibles. Una anotación que hacemos en este punto: las probabilidades toman valores comprendidos entre 0 y 1. Las probabilidades asociadas a esta variable que hemos dado, aparte de inventadas, son teóricas. Si quisiéramos estimar esos valores de alguna forma práctica, podríamos contar el número de veces que se repiten cada uno de los niveles del factor en nuestro conjunto.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Var1</th>
+<th>Freq</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>down</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>new</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>unchanged</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>up</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>Si nos fijamos, el valor <em>down</em> aparece 2 veces, al igual que el valor <em>new</em> o <em>unchanged</em>, y 4 veces el valor <em>up</em>. A este conteo se le llama frecuencia; a la composición de los cuatro valores, distribución de frecuencias. Las frecuencias se pueden dar de forma absoluta, como ha sido el caso, o relativa, si en vez de 2,2,2,4 indicásemos 2/10, 2/10, 2/10, 4/10, o su forma decimal, 0,2; 0,2; 0,2; 0,4. A menudo, la distribución de frecuencias se utiliza para aproximar la distribución teórica de probabilidades, o también llamada distribución de densidad. Fíjese el lector que la aproximación que hemos hecho deja bastante que desear. En visualización, numerosos gráficos hacen referencia a la distribución, como los archiconocidos diagramas de barras, el gráfico de sectores o <em>pie chart</em>, o el histograma. Por ende, es necesario entender estos conceptos, aunque avisamos de antemano que serán los más abstractos que veremos en este libro.</p>
+</section>
+<section id="medidas" class="level2" data-number="1.4">
+<h2 data-number="1.4" data-anchor-id="medidas"><span class="header-section-number">1.4</span> Medidas</h2>
+<p>Los conjuntos de datos se pueden explorar a través de gráficos pero también se pueden resumir a través de medidas que indiquen la <strong>posición</strong>, <strong>dispersión</strong> o <strong>forma</strong> de ese conjunto. Las medidas de posición más conocidas son:</p>
+<ol type="1">
+<li><strong>Media</strong>. Indica el centro de gravedad de los datos y se calcula sumando todas las observaciones de la variable y dividiendo entre el número total de observaciones.</li>
+<li><strong>Mediana</strong>. Es el valor central de los datos (ordenados) y resulta más robusta que la media, puesto que es poco sensible frente a distribuciones muy asimétricas. En caso de que el número de observaciones sea par, es la media entre los dos valores centrales.</li>
+<li><strong>Moda</strong>. Es el valor más frecuente de los datos. Una distribución puede tener varias modas.</li>
+<li><strong>Percentil, cuantil y cuartil</strong>. El percentil <em>x</em> de una distribución es el que deja el <em>x</em>% de los valores por debajo de él. Así, cuando el percentil se da entre 0 y 1, se le llama cuantil; y a los cuantiles más comunes, 0,25; 0,5 (mediana) y 0,75, se les denomina cuartiles.</li>
+</ol>
+<p><strong>Medidas de dispersión.</strong> La dispersión de los datos indica cuán concentradas o separadas se encuentran unas observaciones de una variable. Es muy interesante conocer cuál es la dispersión de nuestros datos antes de realizar cualquier modelo estadístico, y sirve de gran ayuda visualizar los datos, al igual que calcular cualquiera de las medidas concretas que a continuación detallamos.</p>
+<ol start="5" type="1">
+<li><strong>Desviación absoluta respecto a la media</strong>. Como su nombre indica, se calcula como el valor medio de las desviaciones absolutas de las observaciones respecto a la media. Es una alternativa a la varianza que se define a continuación.</li>
+<li><strong>Varianza y desviación típica</strong>. Indica la dispersión cuadrática o distancia respecto a la media; su raíz, entonces, es la desviación típica. Se calcula como la media de las <strong>desviaciones cuadráticas</strong> de cada observación respecto a la media.</li>
+<li><strong>Coeficiente de variación</strong>. Es una medida de dispersión relativa. Es el cociente entre la desviación típica y la media de los datos y es útil para comparar la dispersión de variables entre sí.</li>
+</ol>
+<p>Por último, entender la forma de la distribución de una variable resulta de gran interés. Así podremos saber si toma con la misma frecuencia valores altos o bajos, o bien tiende a tomar con mayor probabilidad una parte de los valores con respecto a otra. Yendo a un ejemplo real, el año de acuñación de las monedas tiene una distribución asimétrica puesto que es más probable que la moneda se acuñe en años próximos al año de origen de la moneda (en el caso del euro, 1999) que en los años más recientes al actual. Se dice en ese caso que la distribución es asimétrica por la derecha. Pero existen unas medidas que formalizan este concepto, como son los llamados coeficientes de asimetría de Pearson o de Fisher, que miden si las observaciones están dispuestas simétricamente con respecto a la moda y a la media, respectivamente.</p>
+</section>
+<section id="outliers" class="level2" data-number="1.5">
+<h2 data-number="1.5" data-anchor-id="outliers"><span class="header-section-number">1.5</span> Outliers</h2>
+<p>Las medidas resumen de forma robusta nuestros datos, pero no tienen en cuenta observaciones que pueden salirse de la estructura o comportamiento esperado de una variable. A estas observaciones que distan notablemente del resto de valores se les llama <em>outliers</em>. Imaginemos, por ejemplo, que disponemos del tiempo que tarda un grupo de personas individualmente en recorrer 100 m lisos, y que entre esos valores uno de ellos baja de los 10 s. Si el grupo de personas son atletas de élite, este valor no será un <em>outlier</em>; sin embargo, en cualquier otro caso, distaría notablemente frente al resto de observaciones. Para entender al 100% el ejemplo, se deja como ejercicio para el lector (nunca mejor dicho) cronometrarse 100 m lisos.</p>
+<p>Los <em>outliers</em> son un concepto clave en el mundo de la visualización de datos y de los datos en general. A la hora de realizar un gráfico, estas observaciones se suelen destacar con otro color o forma, o bien de tal manera que el público las capte claramente. Otras veces, en análisis de datos, lo que nos interesa es eliminar estos <em>outliers</em> en cuanto son detectados, puesto que se pueden deber a un error en la carga de datos, en la fuente o cualquier otro motivo. Sobre esto ahondaremos en el capítulo 4, el dato en la práctica.</p>
+<p>Matemáticamente, existen diversas definiciones formales por las cuales considerar una observación como <em>outlier</em>; sin embargo, a lo largo de los años no se ha establecido un criterio fijo <span class="citation" data-cites="Zimek">(<a href="#ref-Zimek" role="doc-biblioref">Zimek y Filzmoser 2018</a>)</span>. Existen métodos basados en modelos los cuales asumen una distribución Normal de la variable. Entre los más conocidos destacan el criterio de Chauvenet <span class="citation" data-cites="Chauvenet">(<a href="#ref-Chauvenet" role="doc-biblioref">Chauvenet 1891</a>)</span>, el test de Tukey basado en el rango intercuantílico, o la distancia de Mahalanobis <span class="citation" data-cites="Mahalanobis">(<a href="#ref-Mahalanobis" role="doc-biblioref">Mclachlan 1999</a>)</span>, útil en el caso multivariante. Pero el problema de los tests basados en modelos es que asumen de antemano que la variable de estudio sigue una distribución Normal. En caso de no poder asumir esta hipótesis, los métodos gráficos serían una solución más acertada. Esta metodología consiste en representar la variable (o variables en el caso multidimensional) correspondiente de estudio y observar si existen observaciones alejadas de la masa principal de datos. Veremos más adelante que esta detección en la práctica no suele ser sencilla.</p>
+<p>La siguiente tabla nos muestra los resultados de la final masculina de los 100 m lisos de los JJOO de Pekín 2008.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>nombres</th>
+<th>resultados</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Usain Bolt</td>
+<td>9.69</td>
+</tr>
+<tr class="even">
+<td>Richard Thompson</td>
+<td>9.89</td>
+</tr>
+<tr class="odd">
+<td>Walter Dix</td>
+<td>9.91</td>
+</tr>
+<tr class="even">
+<td>Churandy Martina</td>
+<td>9.93</td>
+</tr>
+<tr class="odd">
+<td>Asafa Powell</td>
+<td>9.95</td>
+</tr>
+<tr class="even">
+<td>Michael Frater</td>
+<td>9.97</td>
+</tr>
+<tr class="odd">
+<td>Marc Burns</td>
+<td>10.01</td>
+</tr>
+<tr class="even">
+<td>Darvis Patton</td>
+<td>10.03</td>
+</tr>
+</tbody>
+</table>
+<p>Sin duda, una de las marcas que destaca con respecto al resto es la de Usain Bolt, como no podía ser de otra manera. De hecho, esta marca en ese momento fue Récord Olímpico y Récord Mundial, que mejoró al año siguiente en el Campeonato Mundial de Atletismo de Berlín con 9 centésimas menos (y viento a favor +0,9 m/s), actual mejor marca mundial de todos los tiempos.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/final-jjoo.png" class="img-fluid figure-img"></p>
+<figcaption>Resultados de la final masculina de los 100m lisos de los JJOO de Pekin 2008</figcaption>
+</figure>
+</div>
+<p>Otra forma muy común de detectar <em>outliers</em> visualmente es a través de los <em>boxplots</em>. Veremos más en profundidad este gráfico en la tercera parte del libro pero, muy brevemente, un <em>boxplot</em> representa la concentración de la variable en forma de caja, con dos bigotes que indican los cuartiles primero y tercero, quedando los <em>outliers</em> fuera de la composición, como el caso que hemos detectado ya con el gráfico anterior.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/outliers.png" class="img-fluid figure-img"></p>
+<figcaption>Visualización de outliers de la final masculina de los 100m lisos de los JJOO de Pekin 2008</figcaption>
+</figure>
+</div>
+<p>En resumen, la estadística comienza con el dato y termina con el entendimiento. Antes de visualizar, debemos comprender qué mide, cómo se distribuye y qué representa.</p>
+</section>
+<section id="qué-es-inferir-de-los-datos-a-la-población" class="level2" data-number="1.6">
+<h2 data-number="1.6" data-anchor-id="qué-es-inferir-de-los-datos-a-la-población"><span class="header-section-number">1.6</span> ¿Qué es inferir? De los datos a la población</h2>
+<p>Hasta ahora hemos visto la importancia de almacenar datos, describirlos y clasificarlos según diferentes criterios, sin embargo existe la posibilidad de sacar más provecho de ellos haciendo <strong>inferencia</strong>. La inferencia estadística se utiliza para obtener conclusiones sobre una población, basadas en un modelo de probabilidad.</p>
+<p>Para entender esto, dejemos a un lado las matemáticas y vayamos al día a día. Imaginemos que el cielo está cubierto y hay humedad en el ambiente. Deduciremos entonces que en breve se pondrá a llover. En ese caso estamos asumiendo un modelo de probabilidad, no matemático, que ya hemos ido construyendo desde que tenemos uso de razón. Esta hipótesis se basa en datos anteriores sobre humedad relativa y densidad de nubes que recopilamos a lo largo de los años. Es un suceso aleatorio que obviamente depende de muchas otras variables pero que, a grandes rasgos, son las que tendríamos en cuenta. Dependiendo de la zona del país donde vivamos, el número de sucesos observados será diferente. En Galicia en un par de días tendríamos muestra suficiente para demostrar nuestra hipótesis, pero si nos vamos a Valencia tal vez tendríamos que esperar todo el invierno hasta obtener una muestra significativa.</p>
+<p>Entonces, ¿cómo es capaz un modelo meteorológico de predecir con la misma precisión lo que sucede en cualquier parte de nuestro país? Existen diferentes estaciones meteorológicas situadas en puntos estratégicos del territorio que miden variables relacionadas con la humedad, presión atmosférica, dirección del viento o temperatura. Estos datos se recopilan cada día y sirven para mejorar los modelos ya existentes que se basan en un largo histórico de observaciones. Así es posible predecir la probabilidad de lluvia de un lugar sin que ese suceso todavía haya ocurrido.</p>
+<p>El muestreo nos permite, sin observar todos los datos de una población, obtener conclusiones sobre ella misma. Para describir dichas poblaciones, empleamos medidas paramétricas o parámetros, como la media o la varianza que se refieren al conjunto entero de la población. Sin embargo, cuando estas medidas se aplican a una muestra, reciben el nombre de estadístico. Los estadísticos se utilizan para estimar los parámetros. Estos conceptos tan precisos son necesarios para poder comprender un conjunto de datos. Habremos oído hablar millones de veces sobre resultados de encuestas. Sin embargo, este tipo de datos enseguida se generaliza y extrapola a la población entera, sin dar ningún dato más acerca de la forma de muestreo, de las condiciones de la encuesta, o de los segmentos de la población sobre la que se realiza.</p>
+</section>
+<section id="cómo-inferimos-probabilidad-modelos-muestreo" class="level2" data-number="1.7">
+<h2 data-number="1.7" data-anchor-id="cómo-inferimos-probabilidad-modelos-muestreo"><span class="header-section-number">1.7</span> Cómo inferimos: probabilidad, modelos, muestreo</h2>
+<section id="error-muestral" class="level3 unnumbered">
+<h3 class="unnumbered" data-anchor-id="error-muestral">Error muestral</h3>
+<p>Para poder ser precisos a la hora de interpretar y comunicar datos referentes a muestras, debemos tener en cuenta el error que existe al extrapolar los valores a la población a la que se refieren. Una forma de dar a conocer dicho error, denominado error muestral, es a través de intervalos de confianza.</p>
+<p>Recientemente, en el barómetro del CIS, el Centro de Investigaciones Sociológicas de España, de diciembre de 2020 [http://datos.cis.es/pdf/Es3303marMT_A.pdf], se recogía un estudio sobre la disposición a la vacunación del COVID-19 en España. La pregunta era la siguiente: ¿Estaría Ud. dispuesto/a a vacunarse inmediatamente cuando se tenga la vacuna?</p>
+<p>Las respuestas fueron las siguientes:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/cis.png" class="img-fluid figure-img"></p>
+<figcaption>Respuestas a la pregunta <em>¿Estaría Ud. dispuesto/a a vacunarse inmediatamente cuando se tenga la vacuna?</em> del CIS de Diciembre 2020. Fuente: CIS</figcaption>
+</figure>
+</div>
+<p>La encuesta estaba diseñada para tomar 4000 muestras de las cuales 3817 fueron recogidas. El error muestral que se declara en el estudio es del +−1.6% para el conjunto de la muestra con un nivel de confianza del 95.5%.</p>
+<p>Cuando leíamos los datos en cualquier diario nacional, el titular era que un 28% de la población española no está dispuesto a vacunarse de coronavirus. Esto no es cierto. Un 28% de los encuestados no desean vacunarse de coronavirus, lo cual supone que la proporción real de población que no desea vacunarse de coronavirus oscila entre un 26.4%–29.6% con una confianza del 95.5%. Obviamente, es una frase muy larga para añadir en titulares, pero sería la frase correcta desde un punto de vista estadístico. Por un lado, la percepción del dato no cambia, pues sin duda en aquel momento se trataba de una cifra alarmante (cualquier valor del intervalo); sin embargo, el dar un rango, además de lo correcto, da a conocer implícitamente la naturaleza del dato: se trata de una encuesta tomada a una muestra y no de una encuesta global. Tengamos en cuenta que la muestra es de un 0.008% de la población total y el error muestral un 1.6%.</p>
+<p>Para tener una idea general, piense: no es lo mismo preguntar a 100 personas que a 100000. Se entiende que la segunda ha sido una encuesta mucho más exhaustiva que la primera, y por ende, ese 28% para una muestra grande es más acorde con la realidad. Ser rigurosos en las definiciones es importante.</p>
+<p>Además, para demostrar la baja confianza de estos datos, no hay más que observar muchos otros que se han tomado. En otra encuesta realizada por la misma entidad un mes antes, en noviembre de 2020, [http://datos.cis.es/pdf/Es3302marMT_A.pdf] el porcentaje de encuestados no dispuestos a vacunarse era de un 28.0% ± 2.2% de error muestral (N=2131) para el mismo nivel de confianza. Se ha de decir también que la pregunta estaba formulada de forma diferente y que el número de respuestas posibles era 3 (estaría dispuesto/a a vacunarse inmediatamente, preferiría esperar a conocer los efectos de la vacuna o no estaría dispuesto/a en ningún caso), pero resulta peculiar encontrarnos con dos resultados tan dispares representando a la población.</p>
+<p>Ni que decir cabe que el diseño de una encuesta de por sí es complicado, pero además tengamos en cuenta que las respuestas en sí ya parten de un sesgo, aquel del que no contesta al teléfono o no quiere colaborar o directamente colabora pero con respuestas falsas o rápidas. Para ello existen técnicas de corrección de encuestas como la repetición de preguntas planteadas de manera diferente o evitar un número de respuestas impar en preguntas con respuestas ordenadas para que el encuestado se vea obligado a posicionarse hacia un extremo u otro.</p>
+</section>
+<section id="estimación-paramétrica" class="level3 unnumbered">
+<h3 class="unnumbered" data-anchor-id="estimación-paramétrica">Estimación paramétrica</h3>
+<p>De igual manera, se pueden contrastar hipótesis que se tengan sobre la población de estudio a través de la estimación de parámetros. Estimar un parámetro consiste en tratar de determinar el valor de un parámetro poblacional, como podría ser la media de la población, a través de una muestra. Para ello, se estudian las propiedades de los estimadores y sus diferentes distribuciones, es decir, su comportamiento en diferentes muestras tomadas de la misma población. Este comportamiento define la distribución del estadístico y servirá para determinar su valor esperado y su variabilidad. A partir de aquí, la estimación se puede dar de forma puntual, pero entonces variará en función de la muestra, por lo que lo común es estimar a través de un intervalo de confianza o de un contraste de hipótesis. Los contrastes de hipótesis nos ayudan a determinar si las características observadas de una muestra son lo suficientemente cercanas a las hipótesis sobre una población.</p>
+</section>
+<section id="probabilidad" class="level3 unnumbered">
+<h3 class="unnumbered" data-anchor-id="probabilidad">Probabilidad</h3>
+<p>Está claro que la inferencia nos ayuda a extraer conclusiones de una población a partir de datos muestrales. Todo ello se basa en una extensa teoría de la que ya hemos hablado, pero que resulta imprescindible retomar para poder avanzar y entender los modelos que hoy en día se utilizan a nuestro alrededor. Esta teoría es la Probabilidad. Como vimos en el primer capítulo, la <strong>Probabilidad</strong> es la rama matemática que nos permite medir la aleatoriedad de un suceso.</p>
+<p>Vamos con un ejemplo que nos ayudará a entender este concepto. Imagina que entras a un casino y decides jugar a la ruleta. En este juego, por cierto inventado por el matemático Blaise Pascal, se apuesta al número o conjunto de números donde la bola que gira sobre la ruleta puede caer. Existen un total de 37 casillas, y dos colores, rojo y negro, que se alternan entre dichos números. Suponiendo que en cada uno de los números la bola tiene la misma probabilidad de detenerse, es decir, que no existe ningún sesgo o desviación, se dice que el experimento es aleatorio y, por tanto, podríamos calcular la probabilidad de los diferentes resultados posibles. Veamos en concreto cuál sería la probabilidad de obtener un 5. Sería un valor favorable entre 37 posibles; por lo tanto, la probabilidad de acertar es 0.027. Esta regla que acabamos de aplicar de forma intuitiva recibe el nombre de Ley de Laplace, que solo se puede aplicar en sucesos equiprobables, es decir, aquellos que tienen las mismas probabilidades de ocurrir. Por otro lado, también podemos apostar a número par. En ese caso, nuestra probabilidad sería de 18/37 ≈ 0.486, la misma <strong>que</strong> la de que la bola caiga en una casilla roja, por ejemplo, claro que el pago sería mucho menor.</p>
+<p>En probabilidad, a cada uno de esos resultados se les denomina <strong>sucesos</strong> y a cada uno de los posibles resultados <strong>suceso elemental</strong>. El conjunto de todos los sucesos elementales conforma el <strong>espacio muestral</strong> y es interesante conocerlo antes de ponerse a jugar. Sin embargo, un juego no siempre será aleatorio. Pensemos, por ejemplo, en las <strong>pruebas</strong> de resistencia de materiales en las salas donde se preparan para reproducir exactamente bajo las mismas condiciones. En ese caso, al repetir el experimento varias veces en las mismas condiciones obtenemos siempre el mismo resultado. A este tipo de experimento se le denomina <strong>determinista</strong>.</p>
+<p>La Probabilidad permite crear todo tipo de combinaciones entre sucesos. Esto da pie a cálculos y deducciones sobre posibles eventos futuros, o bien sucesos que han ocurrido pero que desconocemos. Por ello es una herramienta muy potente que al menos conviene entender a la hora de trabajar con datos. Se puede saber, por ejemplo, si dos sucesos son independientes conociendo la probabilidad condicionada y elemental del suceso sobre el que se condiciona. De estos conceptos derivan dos teoremas fundamentales en la matemática básica como son el <strong>Teorema de las Probabilidades Totales</strong> y el <strong>Teorema de Bayes</strong>. Estos axiomas permiten calcular la probabilidad de un suceso a partir de la relación condicional que guarda con otros.</p>
+</section>
+</section>
+<section id="variables-y-distribuciones" class="level2" data-number="1.8">
+<h2 data-number="1.8" data-anchor-id="variables-y-distribuciones"><span class="header-section-number">1.8</span> Variables y distribuciones</h2>
+<p>Entonces, ¿qué relación guardan los sucesos y los datos con los que trabajamos diariamente? Cada uno de los sucesos que acabamos de explicar se pueden asociar con un número concreto, con un número real (matemáticamente hablando). Esa asociación es una función matemática que recibe el nombre de <strong>variable aleatoria</strong>. ¿Nos suena? Anteriormente hablamos sobre el concepto de variable estadística, que se refiere directamente a series de datos o muestras, y por otro lado, el concepto de variable aleatoria que ahora introducimos se asocia a <strong>conjuntos poblacionales</strong>, “al todo”.</p>
+<p>El estudio de las variables aleatorias de una población se realiza a través de su distribución y con ello seremos capaces de conocer dicha población, tanto de su estado actual como de su posible estado futuro. Ya empezamos a ver la potencia que puede tener el utilizar y conocer a fondo una herramienta así. Pero no nos asustemos, aunque la casuística pueda parecer infinita, la naturaleza, al final, muchas veces se comporta de manera similar. Por ello, el estudio de ciertas variables se hace más liviano al tener referencias con las que comparar.</p>
+<p>Todos conocemos, por ejemplo, la campana de Gauss. Esta <strong>distribución</strong> es una de las más conocidas y útiles en el ámbito de las Ciencias y el análisis de datos. Pero su popularidad no es casual, y no solo por la gran multitud de casos en los que aparece, sino por el gran número de propiedades que acarrea. Y esto son las distribuciones: funciones matemáticas que asocian a cada valor posible una probabilidad de ocurrencia. Sobre las distribuciones básicas se basan los principales modelos de estimación de parámetros, los contrastes de hipótesis, los modelos de suavizado de datos y, por supuesto, los modelos de <em>Machine Learning</em> o aprendizaje de máquinas, con los que terminaremos este capítulo.</p>
+</section>
+<section id="relaciones-entre-variables.-correlación-y-causalidad" class="level2" data-number="1.9">
+<h2 data-number="1.9" data-anchor-id="relaciones-entre-variables.-correlación-y-causalidad"><span class="header-section-number">1.9</span> Relaciones entre variables. Correlación y causalidad</h2>
+<p>Por otro lado, las variables además de ser estudiadas de forma individual, a través de sus distribuciones, también pueden analizarse de forma conjunta. Por ello, las distribuciones conjuntas son recurrentes en los análisis de datos y presentación de las variables de estudio en cualquier proyecto de <em>data science</em>. Además, el estudio de la relación entre variables puede dar pie a conclusiones de correlación o causalidad entre los eventos. De hecho, en ocasiones estos estudios se realizan para determinar una causa de muerte, valorar si un medicamento es efectivo o no, determinar la causa de defunción o evaluar un caso de discriminación de género.</p>
+<p>Uno de los ejemplos más famosos es la acusación de la Universidad de California, Berkeley, por discriminación de género en sus admisiones de posgrado. Los análisis mostraban que el número de admisiones de mujeres en la Universidad de Berkeley para el semestre de otoño de 1973 era del 35% en mujeres de 4321 aplicaciones, y 44% en hombres de 8442 aplicaciones. Aparentemente, puede pensarse que se trata de un sesgo frente al sexo del estudiante; sin embargo, analizando los datos por departamento las conclusiones son incluso contrarias. Veamos los distintos porcentajes por departamento.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 18%">
+<col style="width: 19%">
+<col style="width: 18%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Departamento</th>
+<th>Solicitudes Hombres</th>
+<th>Admisiones Hombres</th>
+<th>Solicitudes Mujeres</th>
+<th>Admisiones Mujeres</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>825</td>
+<td>62%</td>
+<td>108</td>
+<td>82%</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>560</td>
+<td>63%</td>
+<td>25</td>
+<td>68%</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>325</td>
+<td>37%</td>
+<td>593</td>
+<td>34%</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>417</td>
+<td>33%</td>
+<td>375</td>
+<td>35%</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>191</td>
+<td>28%</td>
+<td>393</td>
+<td>24%</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>272</td>
+<td>6%</td>
+<td>341</td>
+<td>7%</td>
+</tr>
+<tr class="odd">
+<td>TOTAL</td>
+<td>8442</td>
+<td>44%</td>
+<td>4321</td>
+<td>35%</td>
+</tr>
+</tbody>
+</table>
+<p>En general, el porcentaje de mujeres admitidas, excepto en dos de los departamentos, es mayor que el de hombres. Esto también viene determinado por el número de personas que aplican en cada caso. Si nos fijamos en los departamentos A y B, donde los porcentajes de mujeres admitidas sobrepasan notablemente el de los hombres, el número de solicitudes femeninas es muy bajo. Justamente se corresponden con carreras de ingeniería y ciencias, que tienen una alta tasa de admisiones. De hecho, podría parecer precisamente lo contrario, pues a igual preparación de perfiles, las mujeres tendrían ventaja frente a los hombres por tener muchas menos solicitudes. Y en los casos donde la admisión es más similar, ligeramente a favor de las mujeres, el número de aplicantes también es más similar, incluso mayor en mujeres. Estas se corresponden con carreras de historia, arte y letras. Como vemos, al juzgar a la Universidad solo a partir del número de solicitudes y admitidos, estamos obviando otro de los aspectos fundamentales en cualquier proceso de selección como es la preparación de los candidatos. Además de muchas otras cuestiones, como por ejemplo la actitud o motivación que no son valorables numéricamente pero que sin duda afectan en nuestra relación social y a la hora de ser elegidos o no en un proceso de selección. Esto ocurre muchas veces; por ello, es importante saber que al analizar unos datos existen otras variables detrás que se nos escapan y que, teniéndolas en cuenta, incluso las conclusiones podrían ser contrarias. A este efecto se le llama <strong>paradoja de Simpson</strong> y ocurre cuando la asociación aparente de los datos conduce a la conclusión opuesta a la inicial al añadir una nueva variable categórica al estudio. En nuestro ejemplo, esta nueva variable eran los departamentos de la Universidad.</p>
+<p>Por regla general, utilizamos los datos para responder preguntas acerca de un tema. En el caso de las admisiones de Berkeley, además se afirma causalidad a partir de la relación encontrada en primera instancia. Sin embargo, desde el lado de la ciencia, sabemos que pocas veces es posible hablar de causalidad simplemente a partir de datos. Es decir, que porque se observe una dependencia estadística, no quiere decir que exista una dependencia causal. O dicho de otra manera, que si se observa una vez (o incluso varias) que cuando ocurre A entonces ocurre B, no quiere decir que siempre que ocurra A entonces ocurrirá B. Esto es un error muy común a la hora de analizar datos y tomar conclusiones. Lo ideal es utilizar otras herramientas específicas del ámbito de estudio que avalen la evidencia científica que se está tratando de contrastar.</p>
+</section>
+<section id="regresión" class="level2" data-number="1.10">
+<h2 data-number="1.10" data-anchor-id="regresión"><span class="header-section-number">1.10</span> Regresión</h2>
+<p>Las variables pueden tener diferentes tipos de asociación entre sí. La dependencia entre dos o varias variables hace que, bajo un contexto determinado, se puedan hacer predicciones del estado de la variable dependiente dada la otra variable y, por tanto, tenga una fuerte relevancia a la hora de tomar conclusiones en base al modelo. El estudio de la relación de dependencia entre dos variables recibe el nombre de <strong>Regresión</strong>, y fue establecida por Galton a finales del siglo XIX. Hoy en día es la base de la mayor parte de modelos de Inteligencia Artificial conocidos, como los árboles de decisión aleatorios, o los <em>Random Forest</em>, así como las Redes Neuronales profundas. Pero antes de llegar a modelos más complejos partamos de la idea más simple: la regresión.</p>
+<p>Supongamos que queremos estudiar la relación entre dos variables, X e Y, donde la primera es la variable que explica un suceso y la segunda, la variable que depende del resultado de la primera. Estas variables también reciben el nombre de variable independiente y dependiente respectivamente. Dicha relación se puede modelar a través de una función que se aplica sobre X y que, teniendo en cuenta el error aleatorio que pudiera incurrirse en el proceso, da lugar a la obtención de los valores de Y. Este error se considera aleatorio, con cierta variación y media 0. Esto quiere decir que, a la larga, su valor esperado es nulo. La función de relación representa la información sistemática que X proporciona sobre Y. En general, los modelos estadísticos tratan de estimar dicha función, bien para predecir futuras observaciones de la variable respuesta Y, o bien para estudiar el tipo o grado de asociación entre X e Y.</p>
+<p>Veamos entonces de qué forma se aplica el concepto de regresión en la vida real. Contamos para el siguiente ejemplo con los datos sobre el número de partidos jugados por cada una de las componentes de la selección femenina española de balonmano de 2020 y el número de goles marcados en toda su historia. De forma natural, debería existir una relación. Vamos a comprobarlo con un modelo de regresión.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="img/balonmano.png" class="img-fluid figure-img"></p>
+<figcaption>Partidos y goles marcados con las jugadoras de Balonmano de la selección española. Fuente: Wikipedia</figcaption>
+</figure>
+</div>
+<p>En el gráfico se ve claramente la asociación lineal entre el número de partidos jugados y los goles marcados, pudiendo corroborar así la hipótesis inicial. En concreto, cada partido supone un incremento de aproximadamente dos goles de media por jugadora. Pero además, podemos extraer otras conclusiones. Hay dos jugadoras, Nerea Pena y Carmen Martín, que destacan sobre el resto con una espectacular <strong>cantidad de goles</strong> en comparación con el resto de sus compañeras. Y, por otro lado, también destaca muy por debajo de la recta de regresión la jugadora Silvia Navarro, por su bajo número de goles. Sin embargo, esta jugadora es portera; luego su posición en el campo determina su posición en la visualización.</p>
+<p>La regresión puede ser de diferentes tipos, no solo lineal, también cuadrática o polinómica. En estos casos, la relación de las variables se supone más compleja y se necesita un mayor número de parámetros (y recursos) para estimar estos modelos. Existen otros casos donde la variable respuesta no es numérica, sino categórica. Hablamos entonces de regresión logística. En concreto, nos referimos a la regresión logística cuando la variable respuesta es categórica dicotómica, como puede ser supervivencia o defunción en el Titanic o ganar o no un partido de balonmano. Pero también nos podemos encontrar con variables respuesta multinomiales, donde las opciones a estimar son más de dos. En estos casos, la regresión recibe el nombre de <strong>Regresión Multinomial</strong>.</p>
+<p>Vemos que hay numerosas opciones al escoger un modelo de regresión; por ello, aunque el resultado de un modelo lineal no indique una relación de asociación significativa, esto no quiere decir ni mucho menos que no exista ninguna asociación, sino que, al menos, la lineal, o la relación de estudio elegida, no puede ser probada por dicho modelo. De hecho, cabe la posibilidad de que un modelo determinado no explique en suficiente medida la relación entre las variables y no encontremos ningún “modelo conocido” para explicar un conjunto de datos. Pero esto no es un problema. Todo lo que hemos explicado hasta el momento se encuentra dentro del marco de la Estadística frecuentista, aquella que trata de explicar la realidad que conocemos a través de modelos establecidos y estudiados por la Ciencia. Sin embargo, también existe otra interesante y útil variante llamada <strong>Estadística Bayesiana</strong>, que parte de la base de que los datos son lo cierto, lo que de verdad existe, y que ningún modelo matemático puede explicar mejor lo que ocurre más que los propios datos.</p>
+<p>En la Estadística Bayesiana nos encontraremos con una probabilidad a priori y otra a posteriori, sin necesidad de la definición de un modelo <strong>paramétrico</strong> concreto. Sobre este concepto surgen los métodos no paramétricos de estimación, que no hacen asunciones explícitas sobre la forma particular de <strong>f</strong>, la función que representa la información sistemática que X proporciona sobre Y, y, por tanto, tienen la ventaja de ajustar de manera precisa cualquier posible forma de dicha función desconocida. Esto ocurre al contrario de los modelos paramétricos, que ya parten de la asunción de una forma particular de <strong>f</strong>. El hándicap es que suelen requerir un gran número de observaciones. Sin embargo, en pleno siglo XXI, esto no debería ser un problema.</p>
+<p>La regresión predice, no explica causa. Solo mediante experimentos, diseño estadístico, o modelos causales explícitos podemos hablar de causalidad. En el próximo capítulo veremos cómo estos conceptos se utilizan en la práctica —con datos reales, su tratamiento, limpieza y estructura.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-Broemeling2011" class="csl-entry" role="listitem">
+Broemeling, Lyle D. 2011. <span>«An Account of Early Statistical Inference in Arab Cryptology»</span>. <em>The American Statistician</em> 65 (4): 255-57. <a href="https://doi.org/10.1198/tas.2011.10191">https://doi.org/10.1198/tas.2011.10191</a>.
+</div>
+<div id="ref-Chauvenet" class="csl-entry" role="listitem">
+Chauvenet, W. 1891. <em>A Manual of Spherical and Practical Astronomy, Embracing the General Problems of Spherical Astronomy: The Special Applications to Nautical Astronomy, and the Theory and Use of Fixed and Portable Astronomical Instruments</em>. A Manual of Spherical y Practical Astronomy, Embracing the General Problems of Spherical Astronomy: The Special Applications to Nautical Astronomy, y the Theory y Use of Fixed y Portable Astronomical Instruments, v. 2. J. B. Lippincott Company. <a href="https://books.google.to/books?id=eTs5AQAAMAAJ">https://books.google.to/books?id=eTs5AQAAMAAJ</a>.
+</div>
+<div id="ref-Feller" class="csl-entry" role="listitem">
+Feller, William. 1968. <em>An Introduction to Probability Theory and Its Applications</em>. 3rd ed. Vol. 1. Wiley.
+</div>
+<div id="ref-Mahalanobis" class="csl-entry" role="listitem">
+Mclachlan, G. 1999. <span>«Mahalanobis Distance»</span>. <em>Resonance</em> 4 (junio): 20-26. <a href="https://doi.org/10.1007/BF02834632">https://doi.org/10.1007/BF02834632</a>.
+</div>
+<div id="ref-sep-statistics" class="csl-entry" role="listitem">
+Romeijn, Jan-Willem. 2017. <span>«<span>Philosophy of Statistics</span>»</span>. En <em>The <span>Stanford</span> Encyclopedia of Philosophy</em>, editado por Edward N. Zalta, Spring 2017. <a href="https://plato.stanford.edu/archives/spr2017/entries/statistics/" class="uri">https://plato.stanford.edu/archives/spr2017/entries/statistics/</a>; Metaphysics Research Lab, Stanford University.
+</div>
+<div id="ref-Willcox" class="csl-entry" role="listitem">
+Willcox, Walter F. 1938. <span>«The Founder of Statistics»</span>. <em>Revue de l’Institut International de Statistique / Review of the International Statistical Institute</em> 5 (4): 321-28. <a href="http://www.jstor.org/stable/1400906">http://www.jstor.org/stable/1400906</a>.
+</div>
+<div id="ref-Zimek" class="csl-entry" role="listitem">
+Zimek, Arthur, y Peter Filzmoser. 2018. <span>«There and back again: Outlier detection between statistical reasoning and data mining algorithms»</span>. <em>WIREs Data Mining and Knowledge Discovery</em> 8 (6): e1280. https://doi.org/<a href="https://doi.org/10.1002/widm.1280">https://doi.org/10.1002/widm.1280</a>.
+</div>
+</div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>(https://www.weforum.org/agenda/2019/04/how-much-data-is-generated-each-day-cf4bddf29f/)<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Prefacio">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Prefacio</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./cap2.html" class="pagination-link" aria-label="El dato en la práctica">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El dato en la práctica</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

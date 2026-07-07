@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.52">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; El dato en la práctica – El arte del dato bien contado</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./cap3.html" rel="next">
+<link href="./cap1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cap2.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El dato en la práctica</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">El arte del dato bien contado</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Estadística: La ciencia de datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El dato en la práctica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Los principios de la visualización</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Elegir el gráfico adecuado</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">El color como lenguaje</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Diseñar para comunicar</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Storytelling con datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Las 10 claves para una buena visualización de datos</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contenido</h2>
+   
+  <ul>
+  <li><a href="#la-realidad-del-dato" id="toc-la-realidad-del-dato" class="nav-link active" data-scroll-target="#la-realidad-del-dato"><span class="header-section-number">2.1</span> La realidad del dato</a></li>
+  <li><a href="#conocer-el-origen-del-dato" id="toc-conocer-el-origen-del-dato" class="nav-link" data-scroll-target="#conocer-el-origen-del-dato"><span class="header-section-number">2.2</span> Conocer el origen del dato</a></li>
+  <li><a href="#el-ciclo-de-vida-del-dato" id="toc-el-ciclo-de-vida-del-dato" class="nav-link" data-scroll-target="#el-ciclo-de-vida-del-dato"><span class="header-section-number">2.3</span> El ciclo de vida del dato</a></li>
+  <li><a href="#la-limpieza-de-datos-el-80-del-trabajo" id="toc-la-limpieza-de-datos-el-80-del-trabajo" class="nav-link" data-scroll-target="#la-limpieza-de-datos-el-80-del-trabajo"><span class="header-section-number">2.4</span> La limpieza de datos: el 80 % del trabajo</a></li>
+  <li><a href="#elegir-cómo-resumir-los-datos" id="toc-elegir-cómo-resumir-los-datos" class="nav-link" data-scroll-target="#elegir-cómo-resumir-los-datos"><span class="header-section-number">2.5</span> Elegir cómo resumir los datos</a></li>
+  <li><a href="#formular-las-preguntas-adecuadas" id="toc-formular-las-preguntas-adecuadas" class="nav-link" data-scroll-target="#formular-las-preguntas-adecuadas"><span class="header-section-number">2.6</span> Formular las preguntas adecuadas</a></li>
+  <li><a href="#antes-de-visualizar" id="toc-antes-de-visualizar" class="nav-link" data-scroll-target="#antes-de-visualizar"><span class="header-section-number">2.7</span> Antes de visualizar</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El dato en la práctica</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Hasta ahora hemos hablado de muestras, poblaciones, estadísticos o sesgos como si fueran piezas independientes. Sin embargo, cuando uno trabaja con datos descubre muy pronto que ninguna existe por separado.</p>
+<p>En los libros suele parecer que el proceso es sencillo, donde alguien recopila unos datos perfectamente organizados, el científico de datos los analiza y finalmente aparecen unas gráficas impecables con sus correspondientes conclusiones. Sin embargo, la realidad es bastante menos elegante.</p>
+<p>Los datos llegan incompletos. Proceden de varias fuentes que no hablan el mismo idioma. Hay columnas sin documentar, fechas en formatos distintos, registros duplicados y decisiones tomadas hace años que nadie recuerda. Antes de responder una sola pregunta, el primer reto consiste en averiguar qué tenemos realmente delante.</p>
+<p>Quizá por eso muchos profesionales afirman que la ciencia de datos tiene tanto de ingeniería como de investigación. Analizar datos no consiste únicamente en aplicar algoritmos; consiste en entender cómo esos datos llegaron hasta nosotros y decidir hasta qué punto podemos confiar en ellos.</p>
+<p>Y esa es precisamente la parte que rara vez aparece en los gráficos finales. La visualización es solo la última etapa de un recorrido mucho más largo.</p>
+<section id="la-realidad-del-dato" class="level2" data-number="2.1">
+<h2 data-number="2.1" data-anchor-id="la-realidad-del-dato"><span class="header-section-number">2.1</span> La realidad del dato</h2>
+<p>Con frecuencia hablamos de los datos como si fueran un reflejo exacto de la realidad. Sin embargo, conviene hacer una distinción importante, ya que los datos no son la realidad, sino una representación de ella. Detrás de cada número existe una decisión sobre qué medir, cómo hacerlo y con qué propósito. Dos personas pueden observar el mismo fenómeno y registrar información completamente distinta sin que ninguna de ellas esté equivocada.</p>
+<p>Pensemos, por ejemplo, en una plataforma de streaming. Imaginemos que una plataforma de streaming quiere medir el éxito de una serie. A primera vista podría parecer suficiente con contar cuántas personas la han visto, pero enseguida surgen las dudas. ¿Consideramos que un usuario ha visto la serie si reproduce unos minutos del primer episodio? ¿Debe terminar al menos un capítulo? ¿Contabilizamos reproducciones o espectadores únicos? Todas estas métricas podrían aparecer bajo la misma etiqueta y, sin embargo, cada una describe un comportamiento diferente.</p>
+<p>Lo mismo sucede cuando hablamos de usuarios activos, tiempo de uso, ventas o cualquier otra métrica habitual en un informe. Antes de interpretar una cifra es necesario entender cómo se ha definido, porque pequeños cambios en esa definición pueden producir resultados muy distintos sin que ninguno de ellos sea incorrecto.</p>
+<p>En el campo de datos tendemos a centrar nuestra atención en los valores, cuando en muchas ocasiones lo verdaderamente importante es comprender qué representan, la definición de las variables. Antes de preguntarnos qué nos dicen los datos, conviene preguntarnos qué estamos midiendo realmente.</p>
+<p>Esa es, probablemente, una de las primeras lecciones que aprende cualquier persona que trabaja con datos que <strong>antes de extraer conclusiones es necesario entender qué estamos observando realmente.</strong> Porque los datos nunca son una copia perfecta de la realidad, sino que son la forma en la que alguien decidió describirla.</p>
+</section>
+<section id="conocer-el-origen-del-dato" class="level2" data-number="2.2">
+<h2 data-number="2.2" data-anchor-id="conocer-el-origen-del-dato"><span class="header-section-number">2.2</span> Conocer el origen del dato</h2>
+<p>Una vez entendemos que los datos son una representación de la realidad, la siguiente cuestión aparece de forma casi inevitable:</p>
+<p><strong>¿De dónde provienen los datos?</strong></p>
+<p>Responder a esta pregunta implica mucho más que localizar un archivo o conectarse a una base de datos. Significa conocer quién genera esa información, con qué objetivo se recoge, qué sistema la almacena y bajo qué condiciones se actualiza. Toda esa información contextual resulta esencial para interpretar correctamente los datos y valorar hasta qué punto son adecuados para responder a una determinada pregunta.</p>
+<p>En un proyecto real es habitual encontrar información procedente de fuentes muy diversas. Algunas organizaciones obtienen datos de sistemas automatizados que registran información de manera continua; otras dependen de formularios cumplimentados manualmente por cientos de personas; también es frecuente trabajar con aplicaciones móviles, plataformas web, sistemas de gestión empresarial, APIs o proveedores externos.</p>
+<p>En cualquier caso, estos sistemas suelen generar grandes volúmenes de información, pero pueden sufrir problemas de lectura o escritura. Los registros manuales permiten recoger información muy específica, sin embargo éstos están más expuestos al error humano. Las fuentes externas, por su parte, añaden una dificultad adicional de no siempre conocemos cómo fueron obtenidos los datos originales. Y a todo esto hay que sumar que en la práctica, la mayoría de los proyectos combinan varias de estas fuentes por si ya fuera sencillo el análisis desde fuentes únicas.</p>
+<p>Comprender el origen del dato no consiste únicamente en identificar su procedencia. Significa entender las limitaciones inherentes al proceso mediante el cual fue generado. Ese conocimiento permite interpretar los resultados con mayor criterio y evita asumir que toda la información posee la misma calidad o el mismo grado de fiabilidad.</p>
+</section>
+<section id="el-ciclo-de-vida-del-dato" class="level2" data-number="2.3">
+<h2 data-number="2.3" data-anchor-id="el-ciclo-de-vida-del-dato"><span class="header-section-number">2.3</span> El ciclo de vida del dato</h2>
+<p>Cuando trabajamos con un conjunto de datos es fácil olvidar que lo que tenemos delante no es más que el resultado de una larga cadena de decisiones. Ningún dato aparece espontáneamente en una tabla ni nace preparado para ser analizado. Antes de llegar a nuestras manos ha pasado por distintas personas, herramientas y sistemas que, de una forma u otra, han ido moldeando la información que finalmente observamos.</p>
+<p>Pensemos, por ejemplo, en un sensor que mide la temperatura de una máquina industrial. A simple vista podríamos pensar que cada registro refleja únicamente una medición objetiva, pero entre el fenómeno físico que queremos observar y el número que termina almacenado en una base de datos intervienen muchos más elementos de los que solemos imaginar. Alguien decidió instalar ese sensor y no otro, establecer una determinada frecuencia de muestreo, definir el formato en el que se almacenarían las mediciones y programar un sistema encargado de enviarlas a un servidor. Más adelante, otro proceso podría transformar esos datos, resumirlos o combinarlos con información procedente de otras fuentes antes de que un analista los utilice para responder una pregunta concreta.</p>
+<p>Cada una de esas etapas deja su huella. A veces de forma casi imperceptible y otras de manera mucho más evidente. Por eso resulta útil pensar en el dato como un elemento que atraviesa un ciclo de vida. Primero se captura, después se almacena, se integra con otros sistemas, se transforma, se valida, se analiza y, finalmente, se comunica mediante tablas, modelos o visualizaciones. En algunos casos incluso continúa su recorrido, ya sea archivándose para futuras consultas o eliminándose cuando deja de tener utilidad o la normativa así lo exige. Lo interesante de este proceso es que cualquier decisión tomada en una de esas fases puede condicionar todo lo que viene después. Un cambio aparentemente inocente en el formato de una fecha puede impedir relacionar correctamente dos bases de datos. Una actualización automática puede sobrescribir información que más adelante habría resultado valiosa para entender la evolución de un fenómeno. Incluso una transformación realizada con la mejor intención puede eliminar matices importantes sin que nadie sea plenamente consciente de ello.</p>
+<p>Por este motivo, cuando un análisis ofrece un resultado inesperado, rara vez conviene empezar revisando el gráfico o el modelo estadístico. En muchas ocasiones la explicación se encuentra mucho antes, en alguna de las etapas por las que el dato pasó antes de llegar al analista. Quien conoce ese recorrido dispone de muchas más herramientas para interpretar la información con criterio y, sobre todo, para detectar cuándo una conclusión aparentemente razonable puede estar apoyándose sobre unos datos que ya llegaban condicionados desde su origen.</p>
+<p>En cierto modo, comprender el ciclo de vida del dato significa dejar de verlo como una colección de números y empezar a entenderlo como el producto de un proceso. Un proceso en el que intervienen personas, tecnología, procedimientos y decisiones que, aunque permanezcan ocultos en la visualización final, siguen formando parte de la historia que esos datos cuentan.</p>
+</section>
+<section id="la-limpieza-de-datos-el-80-del-trabajo" class="level2" data-number="2.4">
+<h2 data-number="2.4" data-anchor-id="la-limpieza-de-datos-el-80-del-trabajo"><span class="header-section-number">2.4</span> La limpieza de datos: el 80 % del trabajo</h2>
+<p>Hay una frase que se repite con frecuencia entre quienes trabajan en ciencia de datos: <em>la mayor parte del tiempo no se dedica a analizar datos, sino a prepararlos</em>. No sabemos con certeza si representa un ochenta por ciento, un setenta o un noventa, porque depende mucho del proyecto, pero cualquiera que haya pasado unas cuantas horas delante de un conjunto de datos reales entiende perfectamente lo que quiere decir.</p>
+<p>Cuando comenzamos a estudiar estadística o programación solemos pensar que el análisis empieza en el momento en que calculamos una media, ajustamos un modelo o construimos una visualización. Sin embargo, la experiencia termina enseñándonos que todo eso ocurre bastante más tarde. Antes hay un trabajo mucho menos vistoso, casi invisible para quien observa el resultado final, que consiste en averiguar si los datos que tenemos delante describen realmente aquello que creemos que describen.</p>
+<p>Limpiar datos no significa simplemente eliminar registros erróneos o rellenar celdas vacías. Significa comprender qué representa cada variable, revisar cómo ha sido recogida y preguntarse constantemente si la información tiene sentido dentro del contexto en el que fue generada. En muchas ocasiones, esa revisión obliga a volver atrás, consultar documentación, hablar con quienes conocen el sistema o descubrir que una columna que parecía imprescindible lleva años sin utilizarse.</p>
+<p>Resulta curioso comprobar cómo los errores más difíciles de detectar no suelen ser los más sofisticados. Son precisamente los más cotidianos los que terminan consumiendo buena parte del tiempo. Basta abrir un archivo procedente de distintas fuentes para encontrar variables que representan la misma información utilizando codificaciones diferentes. Una respuesta afirmativa puede aparecer escrita como <em>Sí</em>, <em>sí</em>, <em>SI</em>, <em>Yes</em>, <em>Y</em>, <em>1</em> o <em>True</em>. Para una persona es evidente que todas significan lo mismo; para un ordenador, en cambio, son categorías completamente distintas.</p>
+<p>Algo parecido ocurre con las fechas. Es habitual encontrar conjuntos de datos donde conviven formatos como <strong>12/03/2025</strong>, <strong>2025-03-12</strong> o <strong>Mar 12, 2025</strong>, sin que exista ninguna indicación sobre cuál se ha utilizado en cada momento. Mientras el volumen de información es pequeño, estas diferencias pueden pasar desapercibidas. Cuando trabajamos con millones de registros o necesitamos integrar varias bases de datos, pequeños detalles como este terminan convirtiéndose en obstáculos importantes.</p>
+<p>Las unidades constituyen otro ejemplo clásico. Una distancia almacenada en metros puede convivir con otra expresada en kilómetros. El peso de un producto puede registrarse en gramos en una tabla y en kilogramos en otra. Incluso algo tan aparentemente sencillo como una temperatura puede alternar entre grados Celsius y Fahrenheit dependiendo del sistema del que proceda la información. Ninguno de esos valores es incorrecto por sí mismo; simplemente describen la realidad utilizando escalas distintas. El error aparece cuando olvidamos que esa diferencia existe.</p>
+<p>También merece una atención especial la presencia de valores ausentes. Es habitual referirse a ellos como <em>missing values</em>, aunque detrás de esa etiqueta pueden esconderse situaciones muy diferentes. A veces un dato falta porque nunca llegó a recogerse. Otras veces porque el sistema falló en el momento de registrarlo. En determinadas ocasiones, el valor está vacío porque la pregunta no tenía sentido para ese individuo concreto. Incluso puede suceder que la ausencia de información sea, en sí misma, una información relevante. Tratar todos esos casos de la misma manera suele ser una simplificación excesiva.</p>
+<p>Lo mismo ocurre con los valores que parecen anómalos. Existe cierta tendencia a identificar cualquier observación extrema con un error, pero conviene ser prudentes. Algunas veces un dato extraordinario es exactamente eso: una observación poco frecuente que merece ser estudiada. Otras, sin embargo, basta conocer mínimamente el contexto para darse cuenta de que estamos ante un fallo de captura. Una persona difícilmente puede medir tres metros de altura o tener ciento cincuenta años. Un hospital tampoco suele registrar temperaturas corporales de dos grados centígrados. En estos casos no estamos descubriendo un fenómeno excepcional; simplemente estamos encontrando un error que alguien cometió en algún momento del proceso.</p>
+<p>Todo este trabajo tiene un componente que pocas veces aparece en los manuales y que, sin embargo, resulta fundamental: la limpieza de datos obliga a desarrollar una actitud crítica. No basta con aplicar una serie de transformaciones automáticas. Es necesario preguntarse continuamente por qué un valor resulta extraño, por qué una variable cambia de formato o por qué dos registros aparentemente idénticos ofrecen resultados diferentes. En cierto modo, limpiar datos se parece más a una investigación que a una tarea de mantenimiento.</p>
+<p>Además, esta fase rara vez termina por completo. A medida que avanzamos en el análisis aparecen nuevas preguntas que nos obligan a volver sobre los datos originales, revisar decisiones anteriores o modificar criterios que parecían razonables al principio. La preparación del dato no constituye una etapa aislada que dejamos atrás para empezar el análisis; forma parte del propio análisis. Ambos procesos avanzan de manera conjunta y se retroalimentan constantemente.</p>
+<p>Quizá por eso una de las habilidades más importantes que desarrolla un científico de datos con la experiencia consiste en aprender a desconfiar, en el mejor sentido de la palabra. No desconfiar de las personas que recogieron la información, sino asumir que cualquier conjunto de datos puede contener errores, ambigüedades o limitaciones que todavía no hemos descubierto. Esa actitud evita aceptar los resultados demasiado deprisa y nos obliga a entender qué estamos midiendo antes de extraer conclusiones.</p>
+<p>Al fin y al cabo, una visualización solo puede ser tan buena como los datos sobre los que se construye. Si estos contienen errores, inconsistencias o interpretaciones equivocadas, el gráfico será impecable desde el punto de vista estético, pero seguirá contando una historia incorrecta. Preparar los datos no es una tarea previa al análisis. Es el momento en el que empezamos a comprender qué historia pueden contarnos y, quizá más importante aún, cuáles nunca podrán contar.</p>
+</section>
+<section id="elegir-cómo-resumir-los-datos" class="level2" data-number="2.5">
+<h2 data-number="2.5" data-anchor-id="elegir-cómo-resumir-los-datos"><span class="header-section-number">2.5</span> Elegir cómo resumir los datos</h2>
+<p>Una vez que los datos han sido comprendidos, limpiados y estructurados, llega el momento de resumirlos. Aunque pueda parecer una decisión menor, la forma en que sintetizamos la información condiciona profundamente las conclusiones que podremos extraer más adelante.</p>
+<p>Es habitual recurrir a la media como medida resumen, pero no siempre es la opción más adecuada. Cuando una distribución es aproximadamente simétrica, la media suele ofrecer una buena descripción del conjunto. Sin embargo, basta con que aparezcan unos pocos valores extremos para que deje de representar el comportamiento habitual de los datos. En esas situaciones, la mediana proporciona una visión mucho más estable y, en muchos casos, más útil. Algo parecido ocurre con el resto de los estadísticos descriptivos. No siempre interesa conocer el valor medio; a veces resulta más informativo estudiar la dispersión, comparar percentiles o trabajar con tasas y proporciones que permitan poner los datos en contexto. La elección depende de la pregunta que queramos responder y de la naturaleza de la información disponible.</p>
+<p>Por este motivo, los estadísticos no deberían entenderse como una colección de fórmulas entre las que elegir de manera automática. Cada uno resume un aspecto diferente de los datos y, por tanto, pone el foco sobre una parte distinta de la realidad. Escoger uno u otro supone decidir qué queremos destacar antes incluso de construir la primera visualización.</p>
+</section>
+<section id="formular-las-preguntas-adecuadas" class="level2" data-number="2.6">
+<h2 data-number="2.6" data-anchor-id="formular-las-preguntas-adecuadas"><span class="header-section-number">2.6</span> Formular las preguntas adecuadas</h2>
+<p>Después de recorrer todas las etapas anteriores resulta evidente que el análisis de datos va mucho más allá de aplicar técnicas estadísticas o programar algoritmos. Gran parte del trabajo consiste en tomar decisiones. Decidir qué información conservar, qué registros revisar, cómo interpretar una variable o cuál es la forma más adecuada de resumir un conjunto de datos.</p>
+<p>Estas decisiones rara vez pueden automatizarse por completo. Requieren comprender el contexto, cuestionar los resultados cuando no encajan con lo esperado y mantener una actitud crítica durante todo el proceso. Un valor inesperado puede ser un error de registro, pero también puede revelar un comportamiento que merece la pena investigar. Del mismo modo, dos variables aparentemente equivalentes pueden estar describiendo realidades distintas si fueron definidas con criterios diferentes.</p>
+<p>La experiencia de un buen analista no reside únicamente en dominar herramientas o lenguajes de programación. Se refleja, sobre todo, en su capacidad para formular las preguntas adecuadas, interpretar los datos con prudencia y reconocer las limitaciones del análisis antes de extraer conclusiones. Al fin y al cabo, los datos no hablan por sí solos. Son las decisiones que tomamos durante todo el proceso las que determinan qué historia terminarán contando.</p>
+</section>
+<section id="antes-de-visualizar" class="level2" data-number="2.7">
+<h2 data-number="2.7" data-anchor-id="antes-de-visualizar"><span class="header-section-number">2.7</span> Antes de visualizar</h2>
+<p>Después de recorrer todas estas etapas resulta fácil comprender que una visualización no comienza cuando elegimos un tipo de gráfico, sino que comienza mucho antes.</p>
+<p>Empieza cuando alguien decide qué información recoger. Continúa cuando esa información se almacena, se transforma, se limpia y se organiza. Cada una de esas decisiones condiciona las conclusiones que podremos obtener más adelante. Una visualización excelente puede comunicar con claridad una idea compleja. Pero también puede transmitir una historia equivocada si los datos sobre los que se construye no representan fielmente la realidad. Por eso, antes de preguntarnos cómo representar un dato, conviene plantearnos otra cuestión mucho más importante: ¿hemos entendido realmente qué significa ese dato?</p>
+<p>Porque visualizar no consiste únicamente en dibujar gráficos. Visualizar es el último paso de un proceso mucho más profundo: comprender la realidad a través de los datos. Y solo cuando ese proceso se ha recorrido con rigor es posible contar historias que merezcan ser escuchadas.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./cap1.html" class="pagination-link" aria-label="Estadística: La ciencia de datos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Estadística: La ciencia de datos</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./cap3.html" class="pagination-link" aria-label="Los principios de la visualización">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Los principios de la visualización</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

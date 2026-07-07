@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.52">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Las 10 claves para una buena visualización de datos – El arte del dato bien contado</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./cap7.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="custom.css">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cap8.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Las 10 claves para una buena visualización de datos</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">El arte del dato bien contado</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Estadística: La ciencia de datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El dato en la práctica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Los principios de la visualización</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Elegir el gráfico adecuado</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">El color como lenguaje</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Diseñar para comunicar</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Storytelling con datos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cap8.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Las 10 claves para una buena visualización de datos</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contenido</h2>
+   
+  <ul>
+  <li><a href="#entender-el-contexto-y-la-calidad-del-dato" id="toc-entender-el-contexto-y-la-calidad-del-dato" class="nav-link active" data-scroll-target="#entender-el-contexto-y-la-calidad-del-dato"><span class="header-section-number">8.1</span> 1. Entender el contexto y la calidad del dato</a></li>
+  <li><a href="#transmitir-un-mensaje-claro-e-interesante" id="toc-transmitir-un-mensaje-claro-e-interesante" class="nav-link" data-scroll-target="#transmitir-un-mensaje-claro-e-interesante"><span class="header-section-number">8.2</span> 2. Transmitir un mensaje claro e interesante</a></li>
+  <li><a href="#storytelling" id="toc-storytelling" class="nav-link" data-scroll-target="#storytelling"><span class="header-section-number">8.3</span> 3. Storytelling</a></li>
+  <li><a href="#dejar-que-la-audiencia-explore-y-descubra" id="toc-dejar-que-la-audiencia-explore-y-descubra" class="nav-link" data-scroll-target="#dejar-que-la-audiencia-explore-y-descubra"><span class="header-section-number">8.4</span> 4. Dejar que la audiencia explore y descubra</a></li>
+  <li><a href="#añadir-el-contexto-al-gráfico" id="toc-añadir-el-contexto-al-gráfico" class="nav-link" data-scroll-target="#añadir-el-contexto-al-gráfico"><span class="header-section-number">8.5</span> 5. Añadir el contexto al gráfico</a></li>
+  <li><a href="#atención-a-los-detalles" id="toc-atención-a-los-detalles" class="nav-link" data-scroll-target="#atención-a-los-detalles"><span class="header-section-number">8.6</span> 6. Atención a los detalles</a></li>
+  <li><a href="#destaca-lo-que-realmente-quieras-destacar" id="toc-destaca-lo-que-realmente-quieras-destacar" class="nav-link" data-scroll-target="#destaca-lo-que-realmente-quieras-destacar"><span class="header-section-number">8.7</span> 7. Destaca lo que realmente quieras destacar</a></li>
+  <li><a href="#las-anotaciones-son-cruciales" id="toc-las-anotaciones-son-cruciales" class="nav-link" data-scroll-target="#las-anotaciones-son-cruciales"><span class="header-section-number">8.8</span> 8. Las anotaciones son cruciales</a></li>
+  <li><a href="#haz-el-gráfico-atractivo" id="toc-haz-el-gráfico-atractivo" class="nav-link" data-scroll-target="#haz-el-gráfico-atractivo"><span class="header-section-number">8.9</span> 9. Haz el gráfico atractivo</a></li>
+  <li><a href="#ética-lógica-y-responsabilidad" id="toc-ética-lógica-y-responsabilidad" class="nav-link" data-scroll-target="#ética-lógica-y-responsabilidad"><span class="header-section-number">8.10</span> 10. Ética, lógica y responsabilidad</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Las 10 claves para una buena visualización de datos</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A lo largo de este libro hemos visto que una buena visualización no depende únicamente del gráfico que elegimos. Tampoco de la herramienta con la que trabajamos o del tiempo que dedicamos a diseñarla. Una visualización eficaz es el resultado de muchas pequeñas decisiones que, juntas, consiguen que un conjunto de datos se convierta en un mensaje claro, útil y fácil de comprender.</p>
+<p>No existen reglas universales que garanticen el éxito de un gráfico. Cada proyecto es diferente, cada audiencia tiene necesidades distintas y cada conjunto de datos plantea nuevos retos. Sin embargo, sí existen una serie de principios que conviene tener presentes en cualquier trabajo de visualización. Son ideas sencillas, pero marcan la diferencia entre un gráfico que simplemente muestra información y otro que realmente ayuda a entenderla.</p>
+<p>En este capítulo reunimos diez claves que pueden servir como guía antes de dar por terminada cualquier visualización.</p>
+<section id="entender-el-contexto-y-la-calidad-del-dato" class="level2" data-number="8.1">
+<h2 data-number="8.1" data-anchor-id="entender-el-contexto-y-la-calidad-del-dato"><span class="header-section-number">8.1</span> 1. Entender el contexto y la calidad del dato</h2>
+<p>Toda visualización comienza mucho antes de elegir un gráfico. De hecho, las decisiones más importantes suelen tomarse cuando todavía no hemos abierto Power BI, Tableau, Excel o cualquier otra herramienta de análisis. Antes de pensar en colores, ejes o tipografías, necesitamos comprender qué datos tenemos delante y qué representan realmente.</p>
+<p>Los datos no aparecen por arte de magia. Detrás de cada cifra hay un proceso de recogida, una metodología y una serie de decisiones que condicionan el resultado final. Saber quién ha generado la información, con qué objetivo se ha recopilado o qué limitaciones presenta es tan importante como conocer los propios valores.</p>
+<p>Imaginemos que queremos analizar la evolución de las ventas de una empresa. Si desconocemos que durante varios meses hubo problemas en el sistema de registro, podríamos interpretar una caída como un descenso del negocio cuando, en realidad, simplemente dejaron de registrarse parte de las operaciones. Del mismo modo, comparar datos procedentes de dos fuentes distintas sin comprobar que utilizan la misma definición puede llevarnos a conclusiones completamente erróneas.</p>
+<p>Por eso, antes de construir cualquier gráfico conviene hacerse algunas preguntas. ¿Son datos completos? ¿Existen valores ausentes o atípicos? ¿Cómo se han obtenido? ¿Representan realmente aquello que creemos que representan? Entender el contexto y la calidad del dato no solo mejora nuestras visualizaciones; también evita que construyamos mensajes sobre una base equivocada.</p>
+</section>
+<section id="transmitir-un-mensaje-claro-e-interesante" class="level2" data-number="8.2">
+<h2 data-number="8.2" data-anchor-id="transmitir-un-mensaje-claro-e-interesante"><span class="header-section-number">8.2</span> 2. Transmitir un mensaje claro e interesante</h2>
+<p>Uno de los errores más habituales consiste en empezar una visualización preguntándonos qué gráfico utilizar. En realidad, esa debería ser una de las últimas decisiones. La primera pregunta siempre debería ser otra: ¿qué quiero comunicar?</p>
+<p>Toda visualización necesita un mensaje. Si el lector observa el gráfico durante unos segundos y no es capaz de extraer una conclusión clara, probablemente el problema no sea el diseño, sino que el mensaje nunca estuvo definido.</p>
+<p>Conviene recordar que mostrar datos no es lo mismo que comunicar información. Un gráfico puede estar perfectamente construido desde un punto de vista técnico y, sin embargo, no aportar ninguna idea relevante. Del mismo modo, una visualización sencilla puede resultar muy poderosa si consigue transmitir una conclusión interesante de forma inmediata.</p>
+<p>Antes de comenzar a diseñar, puede ser útil resumir el objetivo del gráfico en una única frase. Esa frase actuará como una brújula durante todo el proceso. Cada elemento que añadamos debería ayudar a reforzar ese mensaje y todo aquello que no aporte valor probablemente pueda eliminarse.</p>
+<p>Cuando el mensaje es claro, elegir el gráfico adecuado resulta mucho más sencillo. Cuando el mensaje no existe, cualquier gráfico parece válido.</p>
+</section>
+<section id="storytelling" class="level2" data-number="8.3">
+<h2 data-number="8.3" data-anchor-id="storytelling"><span class="header-section-number">8.3</span> 3. Storytelling</h2>
+<p>Las personas recordamos mucho mejor las historias que las listas de datos. Por eso, una buena visualización no debería limitarse a presentar cifras; debería ayudar al lector a recorrer un camino que le permita comprender qué está ocurriendo y por qué es importante.</p>
+<p>Hablar de <em>storytelling</em> no significa adornar los datos ni inventar una narrativa que no exista. Significa organizar la información de manera que la audiencia pueda seguir un hilo lógico. Igual que un libro tiene un comienzo, un desarrollo y un desenlace, una visualización o un dashboard también deberían guiar al usuario desde el contexto inicial hasta la conclusión final.</p>
+<p>En ocasiones basta con ordenar correctamente los gráficos. En otras, será necesario utilizar títulos informativos, anotaciones o pequeñas explicaciones que ayuden a interpretar los resultados. Lo importante es que el lector nunca tenga la sensación de enfrentarse a un conjunto de gráficos desconectados entre sí.</p>
+<p>Cuando los datos cuentan una historia, dejan de ser una sucesión de números para convertirse en una herramienta capaz de generar comprensión y facilitar la toma de decisiones.</p>
+</section>
+<section id="dejar-que-la-audiencia-explore-y-descubra" class="level2" data-number="8.4">
+<h2 data-number="8.4" data-anchor-id="dejar-que-la-audiencia-explore-y-descubra"><span class="header-section-number">8.4</span> 4. Dejar que la audiencia explore y descubra</h2>
+<p>No todas las visualizaciones tienen como objetivo responder una única pregunta. En muchos casos, especialmente cuando trabajamos con dashboards, el verdadero valor consiste en permitir que cada usuario encuentre las respuestas que necesita.</p>
+<p>Diseñar para la exploración implica ofrecer información suficiente para despertar la curiosidad sin saturar al lector desde el primer momento. La visualización principal puede mostrar las ideas más relevantes, mientras que elementos como filtros, segmentadores o <em>tooltips</em> permiten profundizar en aquellos aspectos que resulten de mayor interés.</p>
+<p>Sin embargo, conviene no caer en la tentación de utilizar la interactividad como solución a un diseño poco claro. Un gráfico interactivo sigue necesitando una estructura sólida y un mensaje comprensible. La interacción debe enriquecer la experiencia del usuario, no convertirse en un requisito para entender la información.</p>
+<p>Una buena visualización invita a explorar porque genera preguntas, no porque obligue al usuario a buscarlas.</p>
+</section>
+<section id="añadir-el-contexto-al-gráfico" class="level2" data-number="8.5">
+<h2 data-number="8.5" data-anchor-id="añadir-el-contexto-al-gráfico"><span class="header-section-number">8.5</span> 5. Añadir el contexto al gráfico</h2>
+<p>Los datos, por sí solos, rara vez cuentan toda la historia. Un número aislado tiene poco significado si no sabemos con qué compararlo o qué circunstancias lo rodean.</p>
+<p>Supongamos que una empresa ha alcanzado unas ventas de veinte millones de euros. ¿Es un buen resultado? La respuesta dependerá de si el año anterior vendió quince o treinta millones, de cuál era el objetivo marcado o de cómo se comporta el resto del sector. Sin ese contexto, cualquier interpretación será incompleta.</p>
+<p>Añadir contexto significa proporcionar al lector toda la información necesaria para comprender correctamente los datos. Puede hacerse mediante comparaciones temporales, líneas de referencia, objetivos, medias, anotaciones o explicaciones adicionales. Incluso el uso del color o la composición del gráfico pueden ayudar a contextualizar la información.</p>
+<p>El objetivo no es añadir más elementos, sino facilitar la interpretación. Cuanto menos esfuerzo tenga que hacer el lector para entender el significado de los datos, mejor habrá cumplido su función la visualización.</p>
+</section>
+<section id="atención-a-los-detalles" class="level2" data-number="8.6">
+<h2 data-number="8.6" data-anchor-id="atención-a-los-detalles"><span class="header-section-number">8.6</span> 6. Atención a los detalles</h2>
+<p>Los pequeños detalles rara vez son protagonistas cuando están bien resueltos, pero pueden arruinar una buena visualización cuando se descuidan.</p>
+<p>Errores ortográficos, etiquetas superpuestas, ejes mal alineados, colores difíciles de distinguir o escalas mal configuradas transmiten una sensación de falta de rigor que termina afectando a la credibilidad del trabajo. Aunque el análisis sea correcto, el lector puede cuestionar el resultado simplemente porque percibe que el gráfico no está cuidado.</p>
+<p>Por este motivo, es recomendable revisar cada visualización antes de compartirla. Comprobar que todas las etiquetas son legibles, que los títulos describen correctamente la información, que las unidades son coherentes y que no existen elementos innecesarios puede marcar una gran diferencia.</p>
+<p>Siempre que sea posible, resulta muy útil pedir a otra persona que revise el trabajo. Quien observa el gráfico por primera vez detecta con facilidad problemas que suelen pasar desapercibidos para quien lleva horas trabajando sobre él.</p>
+</section>
+<section id="destaca-lo-que-realmente-quieras-destacar" class="level2" data-number="8.7">
+<h2 data-number="8.7" data-anchor-id="destaca-lo-que-realmente-quieras-destacar"><span class="header-section-number">8.7</span> 7. Destaca lo que realmente quieras destacar</h2>
+<p>Una de las funciones más importantes del diseño es dirigir la atención del lector. Cuando observamos un gráfico, nuestro cerebro busca de forma automática aquello que más destaca: un color intenso, un tamaño mayor, una posición privilegiada o un elemento con mayor contraste.</p>
+<p>Precisamente por eso conviene utilizar estos recursos con moderación. Si todos los elementos llaman la atención al mismo tiempo, ninguno consigue destacar realmente. La consecuencia es una visualización confusa en la que el usuario no sabe dónde mirar primero.</p>
+<p>Antes de decidir qué resaltar, merece la pena preguntarse cuál es la idea principal del gráfico. Esa será la información que debería captar la mirada durante los primeros segundos. El resto de elementos deben actuar como apoyo, nunca competir con el mensaje principal.</p>
+<p>Una buena jerarquía visual consigue que la lectura sea natural y que el lector descubra la información en el orden previsto por quien ha diseñado el gráfico.</p>
+</section>
+<section id="las-anotaciones-son-cruciales" class="level2" data-number="8.8">
+<h2 data-number="8.8" data-anchor-id="las-anotaciones-son-cruciales"><span class="header-section-number">8.8</span> 8. Las anotaciones son cruciales</h2>
+<p>No todo puede explicarse mediante formas, colores o posiciones. En ocasiones es necesario incorporar pequeñas anotaciones que ayuden a interpretar correctamente un dato o expliquen un cambio significativo.</p>
+<p>Las anotaciones aportan contexto y ayudan a responder preguntas que el gráfico, por sí solo, no puede resolver. Un incremento brusco de las ventas puede deberse al lanzamiento de un nuevo producto. Una caída repentina en la producción quizá esté relacionada con una huelga o con un cambio normativo. Sin esa información adicional, el lector podría llegar a conclusiones equivocadas.</p>
+<p>Las mejores anotaciones son breves, precisas y aparecen únicamente cuando aportan valor. Su objetivo no es sustituir al gráfico, sino complementarlo.</p>
+<p>Utilizadas con criterio, convierten una buena visualización en una explicación mucho más completa.</p>
+</section>
+<section id="haz-el-gráfico-atractivo" class="level2" data-number="8.9">
+<h2 data-number="8.9" data-anchor-id="haz-el-gráfico-atractivo"><span class="header-section-number">8.9</span> 9. Haz el gráfico atractivo</h2>
+<p>La estética también comunica. Un gráfico cuidado transmite profesionalidad, invita a detenerse unos segundos más y mejora la experiencia de lectura. Sin embargo, conviene recordar que el objetivo nunca es crear una imagen bonita, sino facilitar la comprensión de los datos.</p>
+<p>Un diseño limpio, una paleta de colores coherente, una buena distribución del espacio y una tipografía legible suelen ser suficientes para conseguir una visualización agradable. No es necesario recurrir a efectos llamativos, degradados o elementos decorativos que compitan con la información.</p>
+<p>En muchas ocasiones, eliminar resulta más efectivo que añadir. Reducir el ruido visual permite que los datos sean los auténticos protagonistas y ayuda al lector a identificar con rapidez aquello que realmente importa.</p>
+<p>La belleza de una visualización no debería medirse por la cantidad de elementos que incorpora, sino por la claridad con la que consigue transmitir su mensaje.</p>
+</section>
+<section id="ética-lógica-y-responsabilidad" class="level2" data-number="8.10">
+<h2 data-number="8.10" data-anchor-id="ética-lógica-y-responsabilidad"><span class="header-section-number">8.10</span> 10. Ética, lógica y responsabilidad</h2>
+<p>Toda visualización implica tomar decisiones. Elegimos qué datos mostrar, cómo ordenarlos, qué colores utilizar, dónde situar los ejes o qué comparaciones realizar. Cada una de esas decisiones influye en la interpretación que hará el lector.</p>
+<p>Por ese motivo, visualizar datos también supone asumir una responsabilidad. Nuestro trabajo no consiste únicamente en crear gráficos atractivos, sino en representar la información de forma honesta y rigurosa.</p>
+<p>Esto implica citar siempre las fuentes, respetar el contexto de los datos, evitar escalas engañosas, reconocer las limitaciones de la información y no utilizar el diseño para reforzar conclusiones que los datos no sostienen. La ética en visualización no consiste únicamente en evitar la manipulación intencionada; también implica ser conscientes de que pequeñas decisiones aparentemente inocentes pueden alterar la percepción del mensaje.</p>
+<p>Un gráfico puede influir en una decisión empresarial, respaldar una investigación científica o condicionar la opinión de miles de personas. Por eso merece la pena dedicar unos minutos más a revisar si aquello que estamos comunicando representa fielmente la realidad.</p>
+<p>Al final, una buena visualización no es la más compleja, ni la más llamativa, ni la que utiliza las técnicas más avanzadas. Es aquella que ayuda a otra persona a comprender mejor la información y a tomar una decisión con mayor confianza. Ese debería ser siempre el objetivo de cualquier profesional que trabaje con datos.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./cap7.html" class="pagination-link" aria-label="Storytelling con datos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Storytelling con datos</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
